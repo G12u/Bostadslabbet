@@ -1,4 +1,4 @@
-# Bostadslabbet v0.2
+# Bostadslabbet v0.3
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -15,3 +15,11 @@ Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y ver
 
 ## Test och begränsningar
 3D är en enkel canvas/perspektivmotor med approximativ djupsortering, inte WebGL. Kollisionskontroll är förenklad; kontrollera passager och mått. Dörrar är modellerade som öppningar; faktisk dörrtyp behöver verifieras. Länkar och PWA måste testas på iPhone efter publicering. Offline är en grundläggande cache efter första besöket.
+
+## Ändringar i v0.3
+- Importera från urklipp via en knapp ovanför 3D-vyn. Om webbläsaren kräver manuell inklistring visas en textruta.
+- Om modellens id redan finns skapas en ny kopia istället för att ersätta en sparad bostad. Modellkontrakt och localStorage-nycklar (v2) är oförändrade.
+- Omvänd 3D-orbit (horisontellt svep, vänster/höger-knappar). Gå-runt och planritning oförändrade.
+- Service worker uppdaterar cache till v03. Manifest, ikoner och appadress oförändrade.
+- Uppdatering från v0.2: ersätt index.html, sw.js och README.md i repository-roten; behåll övriga filer. Exportera viktiga modeller för backup innan uppdatering.
+- Ingen molnsynkronisering eller ny grafik i denna version.
