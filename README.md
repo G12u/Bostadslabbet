@@ -1,4 +1,4 @@
-# Bostadslabbet v0.3
+# Bostadslabbet v0.3.1
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -23,3 +23,9 @@ Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y ver
 - Service worker uppdaterar cache till v03. Manifest, ikoner och appadress oförändrade.
 - Uppdatering från v0.2: ersätt index.html, sw.js och README.md i repository-roten; behåll övriga filer. Exportera viktiga modeller för backup innan uppdatering.
 - Ingen molnsynkronisering eller ny grafik i denna version.
+
+## Ändringar i v0.3.1
+- Identiska importer öppnar redan sparad bostad. Jämförelse normaliserar JSON-nyckelordning och ignorerar lagrings-id och automatiska gamla importkopiasuffix. Namngivna alternativ med annat namn eller ändrat innehåll behålls separat. Ingen automatisk rensning av gamla dubbletter.
+- Ta bort vald bostad efter bekräftelse. Om biblioteket blir tomt visas Bodalsvägen som osparat exempel; ny import, återställning eller redigering kan spara en modell igen. Listan visar sparade modeller, inte osparade exempel.
+- Vänder endast 3D-rotationsknapparna och horisontella svep i gå-runt. Övriga kontroller och grafik oförändrade.
+- Lagringsnycklar och modellformat v2 oförändrade. Ersätt index.html, sw.js och README.md; exportera viktiga modeller först.
