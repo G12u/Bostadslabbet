@@ -1,0 +1,17 @@
+# Bostadslabbet v0.2
+
+Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
+
+## Publicera
+1. Skapa ett publikt GitHub-repository `bostadslabbet` (gratis).
+2. Ladda upp innehållet i denna zip direkt i repository-roten (inte zipfilen och inte en extra mapp).
+3. Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save.
+4. Öppna den publicerade adressen från Pages i Safari. Dela → Lägg till på hemskärmen → Öppna som webbapp. Vid uppdatering kan webbläsaren behöva laddas om.
+
+GitHub Pages är publik. Modell-exemplet innehåller bara en schematisk bostad; personliga modeller bör sparas lokalt eller exporteras som privata JSON-filer. Ingen synkronisering mellan Safari och hemskärmsappen är garanterad. JSON kan importeras manuellt i båda. Appen lagrar aktuella modeller per id i localStorage, inte molnet. Spara som nytt alternativ ger nytt id. Exportera viktiga modeller för backup. Länkar med `#model=` innehåller URL-kodad JSON; de ändrar inte repositoryt. Publicera aldrig API-nycklar.
+
+## Modellkontrakt (v2)
+Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y vertikalt i 3D. width/depth är omslutande mått, inte BOA. floors: lista över rektanglar x,z,w,d,color; väggar x1,z1,x2,z2,exterior; windows samma koordinater som väggar. furniture: name,type,x,z,w,d,h,color,r (0/90/180/270),fixed (fast inredning). x,z är objektets mitt, w,d är måtten före rotation. walkStart: x,z,angle (0 riktning +z). Modellens id ska vara unikt för varje möbleringsalternativ. notes anger källans mått och uppskattningar. Typ: desk, bed, shelf, table, chair, sofa, sink, stove, fridge, wardrobe, shower, wc, basin, cabinet. Håll modellfiler små. Befintliga v1-modeller utan floors visas rektangulärt. Ingen exakt byggteknisk mätning. Möblera med 200×80 cm skrivbord först, BILLY 80×28×106 cm; säng 140×200 och matbord 120×80 är tills vidare antagna. Grafik: stiliserad arkitekturmodell, ej fotorealism. Bostadsbevakningsintegration senare.
+
+## Test och begränsningar
+3D är en enkel canvas/perspektivmotor med approximativ djupsortering, inte WebGL. Kollisionskontroll är förenklad; kontrollera passager och mått. Dörrar är modellerade som öppningar; faktisk dörrtyp behöver verifieras. Länkar och PWA måste testas på iPhone efter publicering. Offline är en grundläggande cache efter första besöket.
