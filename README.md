@@ -1,4 +1,4 @@
-# Bostadslabbet v0.5
+# Bostadslabbet v0.6
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -44,3 +44,9 @@ Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y ver
 - Separat horisontell/vertikal inversion och svepkänslighet (50–200 %) för 3D och Gå runt. Standard är exakt v0.4; rotationsknapparnas riktning är oförändrad. Inställningar lagras i `bostadslabbet-camera-v1` och kan återställas separat. Zoomknappar döljs i Gå runt eftersom de inte påverkade kameran där.
 - Modellformat, modellfeed, manifest och tidigare lagringsnycklar oförändrade. Cache v05. Ingen ny grafikmotor eller ändrade möbelmodeller.
 - Testat i Chromium med mobilstorlek, simulerad lokal lagring, pekhändelser och feed. Test av faktisk iPhone/PWA och service worker efter publicering återstår.
+
+## Ändringar i v0.6
+- Stiliserade rundade möbler: säng med upphöjd madrass, täcke och kuddar; skrivbord med bildskärm och tillbehör; rundade bord, matstolar, kontorsstolar med armstöd och hjul, bokhyllor med böcker samt soffor med separata dynor.
+- Skrivbordets framsida vid r=0 är +z, i linje med stolar och bokhyllor. Tidigare sparade skrivbord kan behöva roteras 180° för önskad visuell riktning. Inga lagrade modeller ändras.
+- Befintlig Canvas-motor med en djupbuffert i begränsad upplösning (max 600 000 pixlar) för att undvika felaktig överlappning; tidigare polygonritning som reserv. Planritning, möbelmått, rotationer, kamera, synk och lagring oförändrade. Ingen Three.js eller extern grafikmotor ännu.
+- Testat i Chromium med simulerad lokal lagring och fyra skärmstorlekar, samtliga vyer och rotationer, visuell kontroll av nya möbler samt bevarad sparad layout. iPhone-prestanda och riktig PWA-cacheuppdatering återstår.
