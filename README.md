@@ -1,4 +1,4 @@
-# Bostadslabbet v0.10
+# Bostadslabbet v0.11
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -79,3 +79,10 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 - Riktad diffus ljussättning med omgivningsljus, illustrativt dagsljus från modellens största fönster (eller standardriktning). Ljusriktning kan väljas i Grafikinställningar; sparas lokalt i bostadslabbet-light-v1. Inget påstående om verkliga väderstreck eller solförhållanden.
 - Riktade golvskuggor beräknas genom projektion av möblernas komponentvolymer längs ljusvektorn. Två närliggande ljussamplingar ger en lätt mjukare kant; WebGL-stencil och Canvas-mask hindrar överdriven mörkläggning när delar överlappar. Skuggpolygoner cachelagras och klipps mot golvytorna. Ersätter koncentriska kontaktskuggor. Fortfarande approximativa boxvolymer, utan skuggor på väggar/andra möbler eller ljusblockering mellan rum; ingen full shadow-map eller global illumination.
 - JS-syntax, 11 matematiska ljus-/kameratester samt 11 integrationstester med simulerad DOM, pekhändelser, lagring och Canvas-pixelbuffert godkända. Ingen verklig WebGL- eller visuell webbläsartest denna gång. iPhone, GPU-prestanda och riktig publicering/cache återstår. Cache v010. Modellformat, sparade bostäder, bibliotek och feed oförändrade.
+
+## Ändringar i v0.11
+- Mätverktyg i planritningen: två tryck ger ett avstånd i centimeter och en måttlinje. Mätningen ändrar inte möbelplacering och är inte permanent sparad. Måttens verkliga precision beror på underlaget.
+- Dörrar i befintliga väggöppningar: valfria `doors` i schema v2, med x1,z1 (gångjärn), x2,z2, height, open och swing (+1/-1). Skapa med två tryck (5 cm avrundning), öppna/stäng, vänd och ta bort. Kontrollerar väggändar och fri öppning, tar inte bort väggar. 2D-symbol och 3D-dörrblad; gångkontrollen tar hänsyn till bladets position. Ingen animering eller kontroll av hela dörrens svepyta ännu. Äldre bostäder får inte automatiskt antagna dörrar.
+- Valfri `lift` på placerad möbel anger underkantens höjd över golv i meter (default 0, utelämnas vid noll). Samma höjd används i 3D, delkollisioner, skuggor och möbelfokus. Planvyn ritar högre placerade objekt sist. Enkelt föremål finns som malltyp. Fri höjdplacering, ingen gravitation eller automatisk fästning. Varnar över takhöjd; tidigare generiska kollisionsapproximationer kvarstår.
+- 10 matematiska tester och 16 integreringstester med simulerad DOM, pekhändelser, lagring och Canvas-pixelbuffert godkända. Inte visuellt testad i webbläsare eller verklig WebGL/iPhone. Cache v011; feeden och tidigare lagringsnycklar oförändrade.
+- Nästa föreslagna milstolpe: v0.12 specifika produktmodeller (Embody som första mål, sedan exempelvis ultrawide-skärm och BILLY). Skapa tydligt stiliserade modeller med kontrollerade mått, återanvändbara via möbelbiblioteket, utan att förväxla dem med tillverkarens exakta CAD. Om produktens mått eller utförande är okända, märk uppskattningar. Utsikt, bostadshantering och stabilisering flyttas en milstolpe fram; v1.0 är fortfarande en kvalitetsgräns, inte ett datum.
