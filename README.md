@@ -1,4 +1,4 @@
-# Bostadslabbet v0.3.1
+# Bostadslabbet v0.4
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -29,3 +29,11 @@ Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y ver
 - Ta bort vald bostad efter bekräftelse. Om biblioteket blir tomt visas Bodalsvägen som osparat exempel; ny import, återställning eller redigering kan spara en modell igen. Listan visar sparade modeller, inte osparade exempel.
 - Vänder endast 3D-rotationsknapparna och horisontella svep i gå-runt. Övriga kontroller och grafik oförändrade.
 - Lagringsnycklar och modellformat v2 oförändrade. Ersätt index.html, sw.js och README.md; exportera viktiga modeller först.
+
+## Ändringar i v0.4
+- Vertikal blickstyrning i gå-runt-läge. Dra nedåt för att titta uppåt och uppåt för att titta nedåt; samma greppprincip som tidigare horisontella svep. Centrera återställer blicken. Ingen takmodell ännu.
+- Publik, skrivskyddad modellfeed i `published-models.json` i repository-roten. Hämta manuellt eller aktivera automatisk hämtning vid öppning/återgång till appen (av som standard). Ingen bakgrundssynk.
+- Format: `{"version":1,"entries":[{"id":"stabilt-feed-id","revision":1,"model":{...modell v2...}}]}`. Lägg till nya poster eller höj revisionen vid ändrat innehåll. Varje id/revision behandlas en gång per lokal installation. Ändringar publiceras som separata alternativ, aldrig som överskrivning. Borttagna, redan hanterade revisioner återimporteras inte.
+- Publicerade filer är synliga för alla; publicera endast avsedda exempel/offentliga data. Inga privata möbleringar eller API-nycklar. Lokala ändringar laddas aldrig upp. Ingen tvåvägssynk eller privat molnbackup.
+- För kodändringar: vanlig ChatGPT har inte direkt GitHub-skrivåtkomst; Codex kan användas med ett auktoriserat repo. Granska ändringar innan merge till main. Behåll lokal lagring v2, appadress, manifest, ikoner och modellformat.
+- Uppdatering: ladda upp index.html, sw.js, README.md och published-models.json till roten. Behåll övriga filer. Cache v04.
