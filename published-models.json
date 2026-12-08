@@ -528,11 +528,11 @@
     },
     {
       "id": "product-studio-v012",
-      "revision": 1,
+      "revision": 2,
       "model": {
         "schemaVersion": 2,
         "id": "product-studio-v012",
-        "name": "Produktstudio v0.12 · exempel",
+        "name": "Produktstudio v0.12.1 · exempel",
         "width": 4,
         "depth": 4,
         "height": 2.5,
@@ -626,7 +626,7 @@
             "color": "#eeede8",
             "x": 0.22,
             "z": 2.4,
-            "r": 90
+            "r": 270
           }
         ],
         "walkStart": {
