@@ -525,6 +525,116 @@
           "angle": 3.141592653589793
         }
       }
+    },
+    {
+      "id": "product-studio-v012",
+      "revision": 1,
+      "model": {
+        "schemaVersion": 2,
+        "id": "product-studio-v012",
+        "name": "Produktstudio v0.12 · exempel",
+        "width": 4,
+        "depth": 4,
+        "height": 2.5,
+        "notes": "Fiktiv teststudio med fyra stiliserade produktmodeller. Mått på Embody och OLED G8 enligt respektive tillverkare; inställningar och detaljgeometri är uppskattade. Skrivbordet är en exempelmodell.",
+        "walls": [
+          {
+            "x1": 0,
+            "z1": 0,
+            "x2": 4,
+            "z2": 0,
+            "exterior": true
+          },
+          {
+            "x1": 4,
+            "z1": 0,
+            "x2": 4,
+            "z2": 4,
+            "exterior": true
+          },
+          {
+            "x1": 4,
+            "z1": 4,
+            "x2": 2.5,
+            "z2": 4,
+            "exterior": true
+          },
+          {
+            "x1": 1.6,
+            "z1": 4,
+            "x2": 0,
+            "z2": 4,
+            "exterior": true
+          },
+          {
+            "x1": 0,
+            "z1": 4,
+            "x2": 0,
+            "z2": 0,
+            "exterior": true
+          }
+        ],
+        "windows": [
+          {
+            "x1": 1.2,
+            "z1": 0,
+            "x2": 3.6,
+            "z2": 0
+          }
+        ],
+        "furniture": [
+          {
+            "type": "product-desk-clean",
+            "name": "Skrivbord 200 × 80 · tomt",
+            "w": 2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#eeede8",
+            "x": 2.45,
+            "z": 0.53,
+            "r": 0
+          },
+          {
+            "type": "product-g8-g85sb",
+            "name": "Samsung Odyssey OLED G8 34″ (G85SB)",
+            "w": 0.8136,
+            "d": 0.1928,
+            "h": 0.5223,
+            "color": "#b9bdbe",
+            "x": 2.45,
+            "z": 0.35,
+            "r": 0,
+            "lift": 0.75
+          },
+          {
+            "type": "product-embody",
+            "name": "Herman Miller Embody",
+            "w": 0.7493,
+            "d": 0.7366,
+            "h": 1.1049,
+            "color": "#323638",
+            "x": 2.45,
+            "z": 1.43,
+            "r": 180
+          },
+          {
+            "type": "product-billy-80-low",
+            "name": "IKEA BILLY 80 × 28 × 106",
+            "w": 0.8,
+            "d": 0.28,
+            "h": 1.06,
+            "color": "#eeede8",
+            "x": 0.22,
+            "z": 2.4,
+            "r": 90
+          }
+        ],
+        "walkStart": {
+          "x": 2,
+          "z": 3.5,
+          "angle": 3.141592653589793
+        }
+      }
     }
   ]
 }
