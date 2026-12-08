@@ -1,4 +1,4 @@
-# Bostadslabbet v0.8
+# Bostadslabbet v0.9
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -67,3 +67,9 @@ Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y ver
 
 ## Vägen till v1.0
 Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör personligt möbelbibliotek, robust bostads- och möbelhantering, mått- och passageverktyg, bättre ljus samt säkerhetskopiering/export och tillförlitliga uppdateringar vara på plats. Genomför regressionstest av alla vyer, import, synk, lagring och iPhone-prestanda; åtgärda blockerande fel innan stabil release. Generisk illustrativ utsikt och integration med bostadsbevakningen är önskvärda men kan prioriteras separat och ska inte hindra en stabil första release om användaren godkänner avgränsningen.
+
+## Ändringar i v0.9
+- Mina möbler: personliga återanvändbara mallar med namn, typ, bredd, djup, höjd och färg. Skapa, ändra, ta bort, lägg in i valfri bostad eller spara en befintlig flyttbar möbel som mall. Standardmöbler finns kvar. Mallar sparas lokalt i `bostadslabbet-personal-furniture-v1`; ändringar eller borttagning av mall påverkar inte redan placerade möbler. Ingen automatisk molnsynk eller privat backup ännu. Grundtyperna är stiliserade och inte exakta produktmodeller.
+- Möbelredigeraren har även höjd och färg. Placeringar och befintliga schema v2-modeller bevaras.
+- Möblernas kollisionsvarningar använder delvolymer från samma geometrifunktion som 3D-renderingen för skrivbord, bord, säng, stol, bokhylla och soffa. Testar höjdintervall och orienterade rektanglar med 5 mm tolerans. Övriga typer approximeras av hela möbelvolymen. Rundade hörn approximeras fortfarande av lådor; inte exakt mesh-kollision. Stolar kan gå in under en bordsskiva om benen, sitsen, ryggstödet och andra delar inte träffar bordet. Varningar är rådgivande. Kamera-/gångkollision och väggkontroll oförändrade. Fri höjdplacering av separata objekt ovanpå andra är ännu inte implementerad.
+- JS-syntax kontrollerad, 10 automatiska geometrifall (bl.a. stol under bord, verklig kollision med bordsskiva och ben, låg/hög låda, rotation, symmetri, uppdatering av cache) godkända. Sex malltester med simulerad DOM och localStorage godkända. Ingen faktisk iPhone- eller visuell webbläsartest denna gång. Cache v09. WebGL är fortsatt förstahandsvalet; Canvas är CPU-reserv och kan vara långsammare.
