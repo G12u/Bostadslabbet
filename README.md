@@ -1,4 +1,4 @@
-# Bostadslabbet v0.12
+# Bostadslabbet v0.12.1
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -93,3 +93,8 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 - Produktregistret PRODUCT_MODELS och productParts ger återanvändbara modelltyper med stabila ID:n. Samma geometri används för 3D-rendering, delkollision och skuggor. Planvyn har särskilda symboler. Produktmodellernas typ-ID bevaras i personliga mallar, bostäder och JSON-export. Nya produkttyper kräver en kodpublicering, men ingen ny renderer. Extern modellimport och automatiskt produktlänk-till-3D finns inte ännu.
 - Fiktiv Produktstudio v0.12 publicerad i feeden med fyra färdigplacerade modeller, G8 på bordet; alla tidigare feedposter bevarade. Befintliga bostäder och standardmöbler ändras inte automatiskt. Cache v012.
 - 19 geometritester, 21 integrationstester med simulerad DOM, lagring och Canvas-pixelbuffert samt studions parvisa kollisionstest godkända. Ingen verklig visuell WebGL-test; faktisk iPhone-rendering, utseende, prestanda och publicering återstår att verifiera. Nästa milstolpe: utsikt och omgivningsmiljö.
+
+## Ändringar i v0.12.1
+- Korrigeringsversion: Embody ska vara bilateralt symmetrisk. Ryggens grå ribbor och sidostöd speglas från mittlinjen och hålls innanför ryggens kontur, bakom klädseln. Armstöden förankras med speglade länkar till underredet. OLED G8:s stativ och infästning hålls bakom skärmytan och ansluter till panelens baksida.
+- BILLY:s modell har redan front mot +z. Teststudions rotation ändras från 90 till 270 grader så att öppningen vetter in i rummet. Studio revision 2 publiceras; synken skapar ett separat alternativ om det tidigare exemplaret är sparat. Inga lokala placeringar skrivs över. Produkt-ID, standardmått och lagringsformat bevaras.
+- 14 geometriska tester och 3 studiotester godkända (spegling, infästning, skärmfäste, renderingens polygoner, höjdplacering, kollisionskontroll). Ingen faktisk visuell WebGL- eller iPhone-test. Cache v0121. v0.13 reserveras för omgivning/utsikt.
