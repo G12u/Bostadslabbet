@@ -6,12 +6,155 @@
 main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}header .version{display:block;color:var(--muted);font-size:12px}header{justify-content:space-between}button,select{min-height:44px}button{touch-action:manipulation}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}.viewer{padding:10px}.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.viewer-top select{flex:1;min-width:0;width:0;font-weight:650;text-overflow:ellipsis}.viewer-top button{white-space:nowrap}.view-toolbar{display:flex;align-items:center;gap:6px;margin-top:8px}.view-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:1;min-width:0;background:#edf2ee;border-radius:12px;padding:3px}.view-tabs button{border:0;background:transparent;padding:8px 4px;white-space:nowrap}.view-tabs button.active{background:var(--accent);color:white}.view-tools{display:flex;gap:4px}.view-tools button{padding:8px 11px}.viewer .stage{margin:8px 0}.viewer .stage canvas{height:clamp(340px,56vh,620px);height:clamp(340px,56dvh,620px)}.viewer-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.viewer-footer .bar{flex:1}.viewer-meta{display:flex;flex-direction:column;gap:2px;margin-top:6px}.viewer-meta #title{font-size:14px;overflow-wrap:anywhere}.viewer-meta #status{margin:3px 0 0}.library-panel summary,.camera-panel summary{min-height:36px;display:list-item;padding:8px 0}.library-panel .bar{margin-top:8px}.camera-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}.camera-group{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.camera-group h3{margin:0 0 8px;font-size:15px}.camera-group label{display:flex;gap:8px;align-items:center;min-height:36px;font-weight:500}.camera-group input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:none}.camera-group input[type=range]{width:100%;accent-color:var(--accent);height:32px}.camera-group .range-caption{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.camera-panel .notice{margin:6px 0 10px}.viewer .walk{margin:0;gap:5px}.viewer .walk button{min-width:48px}.viewer .hint{font-size:11px;max-width:90%}.viewer .notice{font-size:12px}.viewer #nudge small{white-space:nowrap}.viewer #home{padding:8px 10px}.viewer.is-expanded{position:fixed;inset:0;z-index:1000;margin:0;border:0;border-radius:0;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;overflow:auto;background:var(--paper)}.viewer.is-expanded .stage{flex:1 0 120px;min-height:120px}.viewer.is-expanded .stage canvas{height:100%;position:absolute;inset:0}.viewer.is-expanded .viewer-meta #title,.viewer.is-expanded .viewer-meta #status{display:none}.viewer.is-expanded .viewer-top,.viewer.is-expanded .view-toolbar,.viewer.is-expanded .viewer-footer,.viewer.is-expanded .viewer-meta{flex-shrink:0}body.viewer-expanded{overflow:hidden;overscroll-behavior:none}
 @media(max-width:680px){main{padding-left:8px;padding-right:8px}header h1{font-size:21px}.viewer{margin:8px 0}.viewer .stage canvas{height:clamp(300px,52vh,560px);height:clamp(300px,52dvh,560px)}.viewer.is-expanded .stage canvas{height:100%}.view-tools button{padding:8px 9px}.view-tabs button{font-size:13px}.camera-grid{grid-template-columns:1fr}.viewer-meta #status{font-size:12px}.viewer-footer .bar button{padding:8px 9px}.viewer-top select{font-size:14px}.viewer-top button{font-size:13px}.viewer .hint{padding:5px 7px}.layout>.panel{min-width:0}}
 @media(max-width:360px){.view-toolbar{flex-wrap:wrap}.view-tabs{flex-basis:100%}.view-tools{margin-left:auto}}
-</style><main><header><div><h1>Bostadslabbet</h1><small class="version">Version 0.5 · planera i skala</small></div></header>
+</style><main><header><div><h1>Bostadslabbet</h1><small class="version">Version 0.6 · planera i skala</small></div></header>
 <section class="panel viewer" id="viewer" aria-label="Bostadsvy"><div class="viewer-top"><select id="library" aria-label="Sparade bostäder"></select><button id="expandView" aria-pressed="false">⛶ Stor vy</button></div><div class="view-toolbar"><div class="view-tabs" role="group" aria-label="Visningsläge"><button data-mode="orbit" class="active">3D</button><button data-mode="plan">Planritning</button><button data-mode="walk">Gå runt</button></div><div class="view-tools" id="zoomTools"><button id="minus" aria-label="Zooma ut">−</button><button id="plus" aria-label="Zooma in">+</button></div></div><div class="stage"><canvas id="scene" aria-label="Interaktiv modell av bostaden"></canvas><div class="hint" id="hint">Om modellen är tom körs inte JavaScript i förhandsvisningen. Öppna webbappen i Safari.</div></div><div class="viewer-footer"><div class="bar" id="orbitButtons"><button id="ol">↶ Vrid</button><button id="or">Vrid ↷</button><button id="tilt">Vinkla</button></div><div class="bar" id="nudge" style="display:none"><button data-nudge="left">←</button><button data-nudge="up">↑</button><button data-nudge="down">↓</button><button data-nudge="right">→</button><small>Flytta 10 cm</small></div><div id="walk" class="walk"><button data-move="left">↶</button><button data-move="forward">↑</button><button data-move="back">↓</button><button data-move="right">↷</button></div><button id="home">Centrera</button></div><div class="viewer-meta"><strong id="title"></strong><small id="area"></small><p class="notice" id="status"></p></div></section>
 <section class="panel library-panel"><details id="libraryPanel"><summary>Bostadsbibliotek · import och synk</summary><div class="bar"><button id="pasteModel" class="active">Importera från urklipp</button><button id="syncModels">Hämta publicerade bostäder</button></div><details id="syncSettings"><summary>Automatisk hämtning</summary><label><input id="autoSync" type="checkbox"> Hämta nya publicerade modeller när appen öppnas</label><p class="notice">Det gemensamma biblioteket är publikt. Dina egna ändringar, borttagningar och lokala modeller skickas aldrig dit.</p></details><p class="notice" id="syncMsg" role="status" aria-live="polite" hidden></p><p class="notice" id="quickMsg" role="status" aria-live="polite" hidden></p><div id="pasteFallback" hidden><label for="quickJson">Klistra in bostadsmodell eller modellänk</label><textarea id="quickJson" spellcheck="false" placeholder="Tryck länge och välj Klistra in"></textarea><div class="bar"><button id="quickLoad">Importera modell</button><button id="quickCancel">Avbryt</button></div></div><div class="bar"><button id="saveAs">Spara som nytt alternativ</button><button id="deleteHome" style="color:#a03939" aria-label="Ta bort vald sparad bostad">Ta bort bostad</button></div><p class="notice" id="libraryMsg" role="status" aria-live="polite" hidden></p><button id="reset">Återställ Bodalsvägen</button></details></section>
 <section class="panel camera-panel"><details id="cameraPanel"><summary>Kamerainställningar</summary><p class="notice">Ändra hur svepningarna känns i respektive vy. Standard är samma styrning som i v0.4. Rotationsknapparna påverkas inte.</p><div class="camera-grid"><div class="camera-group"><h3>3D</h3><label><input id="orbitX" type="checkbox"> Invertera horisontella svep</label><label><input id="orbitY" type="checkbox"> Invertera vertikala svep</label><div class="range-caption"><span>Känslighet</span><output id="orbitValue" for="orbitSpeed">100 %</output></div><input id="orbitSpeed" type="range" min="50" max="200" step="10" value="100" aria-label="Känslighet 3D"></div><div class="camera-group"><h3>Gå runt</h3><label><input id="walkX" type="checkbox"> Invertera horisontella svep</label><label><input id="walkY" type="checkbox"> Invertera vertikala svep</label><div class="range-caption"><span>Känslighet</span><output id="walkValue" for="walkSpeed">100 %</output></div><input id="walkSpeed" type="range" min="50" max="200" step="10" value="100" aria-label="Känslighet Gå runt"></div></div><button id="resetCamera">Återställ kamerainställningar</button><p class="notice" id="cameraMsg" role="status" hidden></p></details></section>
 <div class="layout"><section class="panel"><h2>Möbler i bostaden</h2><div class="items" id="items"></div><label for="catalog">Lägg till möbel</label><div class="bar"><select id="catalog"></select><button id="add">Lägg till</button></div><p class="notice">Välj en möbel och flytta den genom att dra i planvyn, eller ändra exakta mått nedan.</p></section><section class="panel"><h2>Vald möbel</h2><div id="editor"><label>Namn<input id="name" type="text"></label><div class="fields"><label>Bredd (m)<input id="w" type="number" min=".05" max="10" step=".05"></label><label>Djup (m)<input id="d" type="number" min=".05" max="10" step=".05"></label><label>X (m)<input id="x" type="number" step=".05"></label><label>Y (m)<input id="z" type="number" step=".05"></label></div><div class="bar" style="margin-top:10px"><button id="rotate">Rotera 90°</button><button id="delete">Ta bort</button></div><small>X och Y anger möbelns mittpunkt.</small></div></section></div>
 <section class="panel"><details><summary>Importera / exportera AI-modell (JSON)</summary><p class="notice">ChatGPT kan tolka en bostadsritning och skapa en modell i detta format. Klistra in JSON eller en modellänk här eller öppna en länk med modellen i URL-fragmentet (#model=...). Dina modeller och ändringar lagras lokalt om webbläsaren tillåter det. Publicerade modeller kan hämtas separat; inga egna modeller laddas upp.</p><textarea id="json" spellcheck="false" aria-label="Bostadsmodell i JSON"></textarea><div class="bar"><button id="load">Läs in JSON / länk</button><button id="export">Visa aktuell JSON</button><button id="copy">Kopiera JSON</button><button id="share">Kopiera modellänk</button></div><p class="notice" id="msg" role="status"></p></details></section><p class="notice" id="sourceNote"></p><noscript><p>JavaScript är avstängt i denna filförhandsvisning. Öppna den publicerade webbappen i Safari eller Chrome för att visa modellen.</p></noscript></main>
+<script>
+/* Lightweight beveled furniture meshes for the existing Canvas renderer. */
+function drawDetailedFurniture(f, selected, cam, face, tint, orbit) {
+  const {w,d,h,color:c}=f;
+  if(!['desk','table','bed','chair','shelf','sofa'].includes(f.type))return false;
+  const a=(f.r||0)*Math.PI/180, ca=Math.cos(a), sa=Math.sin(a);
+  const world=(x,y,z)=>[f.x+(x-w/2)*ca-(z-d/2)*sa,y,f.z+(x-w/2)*sa+(z-d/2)*ca];
+  const light=(n)=>{const len=Math.hypot(...n)||1;return .82+.18*Math.max(0,(-.36*n[0]+.88*n[1]-.31*n[2])/len)};
+  // Cull back faces, keep subtle lighting, and use no mesh-edge outlines.
+  function surface(points,col,normal){
+    const p=points.map(v=>world(...v)), n=[normal[0]*ca-normal[2]*sa,normal[1],normal[0]*sa+normal[2]*ca];
+    if(n.reduce((sum,v,i)=>sum+v*(cam[i]-p[0][i]),0)>0)face(p,tint(col,light(n)),null);
+  }
+  function rounded(x,z,W,D,y,H,col,r=.025,bevel=.012,spin=0){
+    if(![x,z,W,D,y,H].every(Number.isFinite)||W<=0||D<=0||H<=0)return;
+    r=Math.max(.0001,Math.min(r,W*.49,D*.49));bevel=Math.max(.00005,Math.min(bevel,r*.8,H*.24,W*.2,D*.2));
+    const cs=Math.cos(spin),sn=Math.sin(spin),cx=x+W/2,cz=z+D/2;
+    const turn=(X,Y,Z)=>[cx+(X-cx)*cs-(Z-cz)*sn,Y,cz+(X-cx)*sn+(Z-cz)*cs];
+    const norm=(X,Y,Z)=>[X*cs-Z*sn,Y,X*sn+Z*cs];
+    const rings=[];for(const [Y,inset] of [[y,bevel],[y+bevel,0],[y+H-bevel,0],[y+H,bevel]]){
+      const p=[],rr=r-inset;for(let k=0;k<4;k++){
+        const X=k===0||k===1?x+W-r:x+r,Z=k===1||k===2?z+D-r:z+r;
+        for(let j=0;j<=2;j++){const t=(-.5+k*.5+j*.25)*Math.PI;p.push([X+rr*Math.cos(t),Y,Z+rr*Math.sin(t)]);}
+      }rings.push(p);
+    }
+    const N=rings[0].length;
+    for(let k=0;k<3;k++)for(let i=0;i<N;i++){
+      const j=(i+1)%N,A=rings[k][i],B=rings[k][j],C=rings[k+1][j],E=rings[k+1][i];
+      const u=B.map((v,q)=>v-A[q]),v=E.map((v,q)=>v-A[q]);
+      const n=[u[2]*v[1]-u[1]*v[2],u[0]*v[2]-u[2]*v[0],u[1]*v[0]-u[0]*v[1]];
+      surface([A,B,C,E].map(p=>turn(...p)),col,norm(...n));
+    }
+    // Split large caps into wedges to reduce painter-sort artifacts near accessories.
+    for(const [k,ny] of [[0,-1],[3,1]]){
+      const ring=rings[k],Y=ring[0][1];
+      if(W*D<.12)surface(ring.map(p=>turn(...p)),col,[0,ny,0]);
+      else for(let i=0;i<N;i++)surface([[cx,Y,cz],ring[i],ring[(i+1)%N]].map(p=>turn(...p)),col,[0,ny,0]);
+    }
+  }
+  const R=rounded;
+  if(f.type==='bed'){
+    const base=h*.40, mattress=h*.60, foot=Math.min(.09,h*.16),gap=Math.min(.022,w*.02,d*.02);
+    for(const X of [w*.10,w*.78])for(const Z of [d*.08,d*.83])R(X,Z,w*.12,d*.09,0,foot,'#8e7f70',.012,.006);
+    R(0,0,w,d,foot,base-foot,'#b1a08f',.045,.018);
+    R(gap,gap,w-2*gap,d-2*gap,base,mattress,'#f5f1e8',.065,.024);
+    // Raised duvet, turned-down fold, and generously padded pillows.
+    R(gap,d*.25,w-2*gap,d*.73,h*.93,Math.min(.11,h*.24),c,.065,.028);
+    R(w*.045,d*.25,w*.91,d*.075,h+Math.min(.075,h*.15),Math.min(.035,h*.08),tint(c,1.10),.026,.009);
+    const count=w>=1.2?2:1, pw=w*.82/count, pd=d*.205, ph=Math.min(.145,h*.31);
+    for(let i=0;i<count;i++)R(w*.09+i*pw+(count===2?.012:0),d*.055,pw-(count===2?.024:0),pd,h*.99,ph,'#fffdf7',Math.min(pw,pd)*.23,ph*.29);
+    R(0,0,w,Math.min(.075,d*.065),foot,h+Math.min(.24,h*.48)-foot,'#b1a08f',.035,.015);
+  }else if(f.type==='desk'||f.type==='table'){
+    const top=Math.min(.052,h*.10), leg=Math.min(.060,w*.12,d*.12), ix=w*.055,iz=d*.075;
+    R(0,0,w,d,h-top,top,c,.042,.009);
+    for(const X of [ix,w-ix-leg])for(const Z of [iz,d-iz-leg])R(X,Z,leg,leg,0,h-top,'#8a9189',leg*.23,.004);
+    if(f.type==='desk'){
+      // Rotation zero faces +z, like the front of a bookcase or chair.
+      const mw=Math.min(.82,w*.72),mh=mw*.42,md=Math.min(.052,d*.075), mx=(w-mw)/2,mz=d*.12;
+      const sw=mw*.35,sd=d*.20;
+      R((w-sw)/2,mz,sw,sd,h,.018,'#737d7a',.02,.004);
+      R(w/2-mw*.035,mz+md*.25,mw*.07,md,h+.014,mh*.28,'#737d7a',.01,.003);
+      R(mx,mz,mw,md,h+mh*.24,mh,'#4e5858',.018,.006);
+      R(mx+.012,mz+md-.002,mw-.024,.008,h+mh*.24+.012,mh-.024,'#202c31',.004,.001);
+      R(w*.27,d*.48,w*.35,d*.19,h,.022,'#e5e6e1',.018,.006);
+      R(w*.73,d*.50,w*.065,d*.15,h,.032,'#d7dad5',.022,.008);
+    }
+  }else if(f.type==='shelf'){
+    const t=Math.min(.028,w*.09,d*.12,h*.09), n=Math.max(2,Math.min(5,Math.round(h/.27)));
+    R(0,0,w,t,0,h,c,.006,.003);R(0,0,t,d,0,h,c,.008,.003);R(w-t,0,t,d,0,h,c,.008,.003);
+    for(let j=0;j<=n;j++)R(t,0,w-2*t,d,Math.min(h-t,j*h/n),t,c,.007,.003);
+    const cols=['#9ba99e','#cbb99f','#899ca5','#d0b5aa','#e1d8b8'];
+    for(let level=0;level<Math.min(n,3);level++){
+      const bw=Math.min(w*.095,.065), by=level*h/n+t, bh=(h/n-t)*.63;
+      for(let j=0;j<4;j++)R(t+w*.06+j*bw*1.12,t+d*.12,bw,d*.61,by,bh*(.75+(j%3)*.10),cols[(j+level)%cols.length],.005,.002);
+    }
+  }else if(f.type==='chair'){
+    const office=/kontor|skrivbord/i.test(f.name)||(w>=.54&&d>=.54&&h>=.95), sh=h*(office?.45:.49), st=Math.min(.075,h*.085);
+    if(office){
+      const radius=Math.min(w,d)*.38,spoke=radius*.94,baseH=h*.085;
+      for(let j=0;j<5;j++){
+        const t=j*2*Math.PI/5, X=w/2+Math.cos(t)*spoke*.48,Z=d/2+Math.sin(t)*spoke*.48;
+        R(X-spoke*.52,Z-radius*.095,spoke*1.04,radius*.19,baseH*.45,baseH*.42,'#717c79',.018,.005,t);
+        R(w/2+Math.cos(t)*radius*.92-radius*.14,d/2+Math.sin(t)*radius*.92-radius*.14,radius*.28,radius*.28,0,baseH*.58,'#4c5756',radius*.12,.008);
+      }
+      R(w*.43,d*.43,w*.14,d*.14,baseH*.6,sh-baseH*.6,'#909b97',.03,.008);
+      R(w*.10,d*.15,w*.80,d*.75,sh-st,st,c,.075,.02);
+      R(w*.15,d*.055,w*.70,d*.15,sh,h-sh,c,.07,.025);
+      for(const X of [w*.035,w*.855]){R(X,d*.38,w*.105,d*.105,sh,h*.19,'#9aa29e',.012,.005);R(X,d*.23,w*.105,d*.48,sh+h*.18,h*.055,'#606d69',.018,.006);}
+    }else{
+      const leg=Math.min(.043,w*.12,d*.12);
+      for(const X of [w*.09,w*.91-leg])for(const Z of [d*.09,d*.91-leg])R(X,Z,leg,leg,0,sh,'#9b9485',.009,.004);
+      R(w*.04,d*.04,w*.92,d*.92,sh-st,st,c,.043,.012);
+      R(w*.09,d*.035,w*.82,d*.12,sh+h*.08,h-sh-h*.08,c,.028,.012);
+      for(const X of [w*.10,w*.84])R(X,d*.055,w*.06,d*.07,sh,h*.17,'#9b9485',.008,.003);
+    }
+  }else if(f.type==='sofa'){
+    const foot=h*.10, base=h*.30, seat=h*.18, arm=w*.085, back=d*.22;
+    for(const X of [w*.09,w*.83])for(const Z of [d*.09,d*.83])R(X,Z,w*.075,d*.075,0,foot,'#907d69',.014,.005);
+    R(0,0,w,d,foot,base-foot,c,.065,.025);
+    R(0,0,w,back,base,h-base,c,.075,.025);
+    for(const X of [0,w-arm])R(X,back*.5,arm,d-back*.5,base,h*.33,c,.055,.022);
+    const n=w>2.05?3:2,cw=(w-2*arm)/n;
+    for(let j=0;j<n;j++){R(arm+j*cw+.012,back,w>0?Math.max(.001,cw-.024):0,d-back-.025,base,seat,tint(c,1.05),.065,.027);R(arm+j*cw+.012,back*.78,Math.max(.001,cw-.024),d*.16,base+seat,h*.40,tint(c,1.08),.065,.027);}
+  }
+  if(selected&&orbit){const t=.016,l=Math.min(.14,w*.28,d*.28),y=.018,col='#438477';for(const X of [-.025,w+.025-t])for(const Z of [-.025,d+.025-t]){
+    const dx=X<0?1:-1,dz=Z<0?1:-1;const x=X+(dx<0?-l+t:0),z=Z+(dz<0?-l+t:0);
+    face([[x,y,Z],[x+l,y,Z],[x+l,y,Z+t],[x,y,Z+t]].map(p=>world(...p)),col,null);
+    face([[X,y,z],[X+t,y,z],[X+t,y,z+l],[X,y,z+l]].map(p=>world(...p)),col,null);
+  }}
+  return true;
+}
+
+/* Depth buffer for the existing Canvas scene, without external libraries.
+   Rasterize at a bounded resolution and retain the original renderer as fallback. */
+let detailDepth=null;
+function drawDepthScene(faces,W,H,focal,cv,ctx){
+  try{
+    const scale=Math.min(cv.width/W,cv.height/H,1.5,Math.sqrt(600000/(W*H)));
+    const pw=Math.max(1,Math.round(W*scale)),ph=Math.max(1,Math.round(H*scale));
+    if(!detailDepth){const canvas=document.createElement('canvas'),out=canvas.getContext('2d');if(!out)return false;detailDepth={canvas,out};}
+    const b=detailDepth;if(b.canvas.width!==pw||b.canvas.height!==ph||!b.image){b.canvas.width=pw;b.canvas.height=ph;b.image=b.out.createImageData(pw,ph);b.depth=new Float32Array(pw*ph);b.pixels=new Uint32Array(b.image.data.buffer);}
+    const depth=b.depth,pix=b.pixels,data=b.image.data;depth.fill(0);pix.fill(0);
+    const colors=new Map();function rgba(hex){if(colors.has(hex))return colors.get(hex);const s=hex.slice(1),a=[0,2,4,6].map(i=>i>=s.length?255:parseInt(s.slice(i,i+2),16));colors.set(hex,a);return a;}
+    const project=p=>[pw/2+focal*p[0]/p[2]*pw/W,ph/2-focal*p[1]/p[2]*ph/H,1/p[2]];
+    function triangle(a,b,c,color){
+      let ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-a[0],vy=c[1]-a[1],det=ux*vy-uy*vx;if(Math.abs(det)<1e-8)return;
+      const minx=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0])-.5)),maxx=Math.min(pw-1,Math.floor(Math.max(a[0],b[0],c[0])-.5)),miny=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1])-.5)),maxy=Math.min(ph-1,Math.floor(Math.max(a[1],b[1],c[1])-.5));
+      if(minx>maxx||miny>maxy)return;const du=vy/det,dv=-uy/det,duy=-vx/det,dvy=ux/det,iz=b[2]-a[2],jz=c[2]-a[2],dz=du*iz+dv*jz;
+      for(let y=miny;y<=maxy;y++){let u=(minx+.5-a[0])*du+(y+.5-a[1])*duy,v=(minx+.5-a[0])*dv+(y+.5-a[1])*dvy,z=a[2]+u*iz+v*jz,k=y*pw+minx;
+        for(let x=minx;x<=maxx;x++,k++,u+=du,v+=dv,z+=dz)if(u>=-1e-7&&v>=-1e-7&&u+v<=1.0000001&&z>=depth[k]){depth[k]=z;pix[k]=color;}
+      }
+    }
+    const lines=[];for(const f of faces){const q=f.q.map(project),c=rgba(f.color),color=(255<<24)|(c[2]<<16)|(c[1]<<8)|c[0];for(let i=1;i<q.length-1;i++)triangle(q[0],q[i],q[i+1],color);if(f.edge)lines.push([q,rgba(f.edge)]);}
+    function line(a,b,c){const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];let lo=0,hi=1;
+      // Clip long projected segments before stepping through pixels.
+      for(const [p,q] of [[-dx,a[0]],[dx,pw-1-a[0]],[-dy,a[1]],[dy,ph-1-a[1]]]){if(Math.abs(p)<1e-10){if(q<0)return;}else{const t=q/p;if(p<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);if(lo>hi)return;}}
+      const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))*(hi-lo))),alpha=c[3]/255;for(let i=0;i<=n;i++){const t=lo+(hi-lo)*i/n,x=Math.round(a[0]+t*dx),y=Math.round(a[1]+t*dy);if(x<0||y<0||x>=pw||y>=ph)continue;const k=y*pw+x,z=a[2]+t*dz;if(z+Math.max(.000035,z*.002)<depth[k])continue;const o=k*4;if(!data[o+3]){data[o]=c[0];data[o+1]=c[1];data[o+2]=c[2];data[o+3]=c[3];}else{for(let j=0;j<3;j++)data[o+j]=Math.round(data[o+j]*(1-alpha)+c[j]*alpha);}}
+    }
+    for(const [q,c] of lines)for(let i=0;i<q.length;i++)line(q[i],q[(i+1)%q.length],c);
+    b.out.putImageData(b.image,0,0);ctx.drawImage(b.canvas,0,0,W,H);return true;
+  }catch(e){return false;}
+}
+</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -52,7 +195,7 @@ function box(x,z,w,d,y,h,color,edge){let a=[x,y,z],b=[x+w,y,z],c=[x+w,y,z+d],e=[
 let zones=model.floors||[{x:0,z:0,w:model.width,d:model.depth,color:'#e5d6bd'}];
 for(let [n,v] of zones.entries())for(let x=v.x;x<v.x+v.w-.001;x+=.5)for(let z=v.z;z<v.z+v.d-.001;z+=.5){let a=Math.min(x+.5,v.x+v.w),b=Math.min(z+.5,v.z+v.d),y=n*.0005;face([[x,y,z],[a,y,z],[a,y,b],[x,y,b]],v.color||'#e5d6bd','#c7b89c33')}
 for(let w of model.walls){let x=(w.x1+w.x2)/2,z=(w.z1+w.z2)/2,dx=w.x2-w.x1,dz=w.z2-w.z1,L=Math.hypot(dx,dz);if(L<.01)continue;let exterior=w.exterior??(x<.02||z<.02||x>model.width-.02||z>model.depth-.02);let near=exterior&&((x-model.width/2)*(cam[0]-model.width/2)+(z-model.depth/2)*(cam[2]-model.depth/2)>0);let h=mode==='walk'?model.height:near?.16:exterior?model.height*.78:1.15;let steps=Math.ceil(L/.45);for(let i=0;i<steps;i++){let a=i/steps,b=(i+1)/steps,px=w.x1+dx*a,pz=w.z1+dz*a,qx=w.x1+dx*b,qz=w.z1+dz*b;let windowOn=model.windows.some(v=>Math.abs(dx)<.01?Math.abs(v.x1-x)<.05&&Math.min(v.z1,v.z2)<(pz+qz)/2&&Math.max(v.z1,v.z2)>(pz+qz)/2:Math.abs(dz)<.01&&Math.abs(v.z1-z)<.05&&Math.min(v.x1,v.x2)<(px+qx)/2&&Math.max(v.x1,v.x2)>(px+qx)/2);if(windowOn&&h>1.3){face([[px,0,pz],[qx,0,qz],[qx,.85,qz],[px,.85,pz]],'#f7f6f1');face([[px,.85,pz],[qx,.85,qz],[qx,Math.min(h,2.1),qz],[px,Math.min(h,2.1),pz]],'#a8ceda','#779eaa');if(h>2.1)face([[px,2.1,pz],[qx,2.1,qz],[qx,h,qz],[px,h,pz]],'#f7f6f1');}else face([[px,0,pz],[qx,0,qz],[qx,h,qz],[px,h,pz]],'#f7f6f1','#bfc4be77');}}
-model.furniture.forEach((f,i)=>{let w=f.w,d=f.d,h=f.h,c=f.color,e=i===selected?'#438477':'#65716530';function b(x,z,W,D,y,H,col,ed=e){if(W<=0||D<=0||H<=0)return;let r=f.r%360,xx=x+W/2-w/2,zz=z+D/2-d/2;let X=r===90?-zz:r===180?-xx:r===270?zz:xx,Z=r===90?xx:r===180?-zz:r===270?-xx:zz;let a=r%180?D:W,k=r%180?W:D;box(f.x+X-a/2,f.z+Z-k/2,a,k,y,H,col,ed)}
+model.furniture.forEach((f,i)=>{if(drawDetailedFurniture(f,i===selected,cam,face,tint,mode==='orbit'))return;let w=f.w,d=f.d,h=f.h,c=f.color,e=i===selected?'#438477':'#65716530';function b(x,z,W,D,y,H,col,ed=e){if(W<=0||D<=0||H<=0)return;let r=f.r%360,xx=x+W/2-w/2,zz=z+D/2-d/2;let X=r===90?-zz:r===180?-xx:r===270?zz:xx,Z=r===90?xx:r===180?-zz:r===270?-xx:zz;let a=r%180?D:W,k=r%180?W:D;box(f.x+X-a/2,f.z+Z-k/2,a,k,y,H,col,ed)}
 if(f.type==='desk'||f.type==='table'){b(0,0,w,d,h-.045,.045,c);for(let x of [.045,w-.105])for(let z of [.045,d-.105])b(x,z,.06,.06,0,h-.045,'#8e928c');if(f.type==='desk'){b(w/2-.40,d-.13,.8,.05,h+.085,.34,'#353f40');b(w/2-.04,d-.15,.08,.08,h,.09,'#465551');b(w/2-.22,d-.45,.44,.15,h,.022,'#f4f3ed');b(w/2+.29,d-.42,.08,.12,h,.025,'#d7d9d4')}}
 else if(f.type==='bed'){b(0,0,w,d,0,.24,'#9b8a78');b(.025,.025,w-.05,d-.05,.24,h-.24,'#f0ede6');b(.03,.38,w-.06,d-.42,h-.015,.035,c);b(.08,.08,w*.43,.33,h,.085,'#fffdf7');if(w>1.2)b(w*.52,.08,w*.4,.33,h,.085,'#fffdf7');b(0,0,w,.06,0,h+.25,'#b3a08d')}
 else if(f.type==='shelf'){b(0,0,w,.025,0,h,c);b(0,0,.025,d,0,h,c);b(w-.025,0,.025,d,0,h,c);for(let j=0;j<=4;j++)b(0,0,w,d,Math.min(h-.03,j*h/4),.03,c);for(let j=0;j<4;j++)b(.08+j*.10,.04,.06,d*.54,.04,.18,['#a6afa1','#ceba9b','#7b8b92','#d1d0c3'][j])}
@@ -64,7 +207,8 @@ else if(f.type==='wc'){b(w*.15,d*.23,w*.7,d*.72,0,.38,c);b(0,0,w,d*.27,0,.68,c);
 else if(f.type==='basin'){b(w*.3,d*.2,w*.4,d*.6,0,h-.1,c);b(0,0,w,d,h-.1,.1,c);b(.08,.08,w-.16,d-.16,h,.012,'#b7c8c4');b(w*.5,.025,.04,.04,h,.12,'#9ba9a5')}
 else if(f.type==='sofa'){b(0,0,w,d,0,.3,c);b(.12,.12,w-.24,d-.16,.3,.16,c);b(0,0,w,.15,.3,h-.3,c);b(0,.15,.12,d-.15,.3,.27,c);b(w-.12,.15,.12,d-.15,.3,.27,c)}else b(0,0,w,d,0,h,c);
 });
-faces.sort((a,b)=>b.depth-a.depth);ctx.lineJoin='round';for(let f of faces){ctx.beginPath();f.q.forEach((p,i)=>{let x=W/2+focal*p[0]/p[2],y=H/2-focal*p[1]/p[2];i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=f.edge;ctx.lineWidth=.7;ctx.stroke();}}
+if(drawDepthScene(faces,W,H,focal,cv,ctx))return;
+faces.sort((a,b)=>b.depth-a.depth);ctx.lineJoin='round';for(let f of faces){ctx.beginPath();f.q.forEach((p,i)=>{let x=W/2+focal*p[0]/p[2],y=H/2-focal*p[1]/p[2];i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=f.edge||f.color;ctx.lineWidth=f.edge?.7:.45;ctx.stroke();}}
 function plan(W,H){let s=Math.min((W-50)/model.width,(H-55)/model.depth)*zoom,ox=(W-model.width*s)/2,oy=(H-model.depth*s)/2;planMap={s,ox,oy};for(let v of model.floors||[{x:0,z:0,w:model.width,d:model.depth,color:'#efe5d2'}]){ctx.fillStyle=v.color||'#efe5d2';ctx.fillRect(ox+v.x*s,oy+v.z*s,v.w*s,v.d*s);ctx.strokeStyle='#c9beab';ctx.lineWidth=.5;for(let x=v.x+1;x<v.x+v.w;x++){ctx.beginPath();ctx.moveTo(ox+x*s,oy+v.z*s);ctx.lineTo(ox+x*s,oy+(v.z+v.d)*s);ctx.stroke()}for(let z=v.z+1;z<v.z+v.d;z++){ctx.beginPath();ctx.moveTo(ox+v.x*s,oy+z*s);ctx.lineTo(ox+(v.x+v.w)*s,oy+z*s);ctx.stroke()}}for(let w of model.walls){ctx.strokeStyle='#475750';ctx.lineWidth=Math.max(3,s*.12);ctx.beginPath();ctx.moveTo(ox+w.x1*s,oy+w.z1*s);ctx.lineTo(ox+w.x2*s,oy+w.z2*s);ctx.stroke()}for(let w of model.windows){ctx.strokeStyle='#78b3c5';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(ox+w.x1*s,oy+w.z1*s);ctx.lineTo(ox+w.x2*s,oy+w.z2*s);ctx.stroke()}model.furniture.forEach((f,i)=>{let [w,d]=dims(f),x=ox+(f.x-w/2)*s,z=oy+(f.z-d/2)*s;ctx.fillStyle=f.color;ctx.fillRect(x,z,w*s,d*s);ctx.strokeStyle=i===selected?'#246f5b':'#4c5956';ctx.lineWidth=i===selected?2.5:1;ctx.strokeRect(x,z,w*s,d*s);if(w*s>30&&d*s>20){ctx.fillStyle='#21322b';ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(f.name,ox+f.x*s,oy+f.z*s,Math.max(1,w*s-4))}});ctx.fillStyle='#53665b';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(model.width+' m',W/2,oy-10);ctx.fillText(model.depth+' m',W/2,oy+model.depth*s+15);}
 function overlaps(a,b){let [aw,ad]=dims(a),[bw,bd]=dims(b);return Math.abs(a.x-b.x)<(aw+bw)/2-.005&&Math.abs(a.z-b.z)<(ad+bd)/2-.005}function inside(x,z){return (model.floors||[{x:0,z:0,w:model.width,d:model.depth}]).some(v=>x>=v.x-.001&&x<=v.x+v.w+.001&&z>=v.z-.001&&z<=v.z+v.d+.001)}
 function problems(){let f=model.furniture[selected];if(!f)return '';let [w,d]=dims(f),out=![[f.x-w/2,f.z-d/2],[f.x+w/2,f.z-d/2],[f.x-w/2,f.z+d/2],[f.x+w/2,f.z+d/2]].every(p=>inside(...p));let hits=model.furniture.filter((b,i)=>i!==selected&&overlaps(f,b));let wall=model.walls.some(a=>{let minX=Math.min(a.x1,a.x2),maxX=Math.max(a.x1,a.x2),minZ=Math.min(a.z1,a.z2),maxZ=Math.max(a.z1,a.z2);return maxX>f.x-w/2+.005&&minX<f.x+w/2-.005&&maxZ>f.z-d/2+.005&&minZ<f.z+d/2-.005});return [out?'Utanför bostadens yttre mått.':'',hits.length?'Överlappar: '+hits.map(b=>b.name).join(', ')+'.':'',wall?'Kan korsa en vägg.':''].filter(Boolean).join(' ')||'Ingen enkel kollision upptäckt för vald möbel.';}
