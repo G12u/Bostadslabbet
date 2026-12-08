@@ -29,3 +29,5 @@
 - Användaren vill att v1.0 ska vara en stabil, färdig första produktversion, inte en beta med nytt versionsnummer. Planera fler v0.x-milstolpar vid behov. Verifiera iPhone, lokal lagring, modellkompatibilitet, synk, prestanda, backup och grundfunktioner innan stabil release.
 
 - v0.9: bevara personliga möbelmallar i bostadslabbet-personal-furniture-v1, separata från placerade instanser. Använd komponentbaserade 3D-kollisionsvarningar för detaljerade möbeltyper; planöverlappning är inte i sig en fysisk kollision. Övriga typer är approximativa. Behåll lokal integritet och planera export/backup även för mallar. WebGL är förstahandsval, Canvas reserv.
+
+- v0.10: bevara fri 3D-rotationspunkt, tvåfingerspanorering tillsammans med nypzoom, enfingersrotation och fokusering av vald möbel. Centrera återställer hela bostaden. Riktat illustrativt ljus och komponentbaserade golvskuggor ersätter ringar; bevara stencil-/maskunion och cache. Ljusriktning sparas lokalt i bostadslabbet-light-v1. Golvskuggor är inte full fysisk ljussimulering; skuggning av väggar, andra möbler och ljusblockering återstår.
