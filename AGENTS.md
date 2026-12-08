@@ -27,3 +27,5 @@
 
 - v0.8: bevara separat sidledsrörelse i Gå runt och nya planritningssymboler. Stolsben och fästen får inte sticka genom sittytor. Ändra inte kamerans närplan för att lösa ett geometrifel. Riktig riktad ljussättning återstår.
 - Användaren vill att v1.0 ska vara en stabil, färdig första produktversion, inte en beta med nytt versionsnummer. Planera fler v0.x-milstolpar vid behov. Verifiera iPhone, lokal lagring, modellkompatibilitet, synk, prestanda, backup och grundfunktioner innan stabil release.
+
+- v0.9: bevara personliga möbelmallar i bostadslabbet-personal-furniture-v1, separata från placerade instanser. Använd komponentbaserade 3D-kollisionsvarningar för detaljerade möbeltyper; planöverlappning är inte i sig en fysisk kollision. Övriga typer är approximativa. Behåll lokal integritet och planera export/backup även för mallar. WebGL är förstahandsval, Canvas reserv.
