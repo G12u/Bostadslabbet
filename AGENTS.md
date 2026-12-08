@@ -24,3 +24,6 @@
 - Möbler i v0.6: bibehåll angivna fotavtryck, rotation och lagringsformat. För skrivbord, stolar och bokhyllor betyder rotation 0 att framsidan vetter åt +z. Ändra inte gamla möbleringars lagrade rotation automatiskt. v0.7 inför WebGL, enkla kontaktskuggor och tak; fysisk ljussättning är fortfarande framtida.
 
 - v0.7: bevara nypzoom i 3D (max 4×), tak i Gå runt och befintliga kamerariktningar. Framtida fönsterutsikt kan börja med generisk himmel, grönska och hus, tydligt illustrativ snarare än verklig utsikt. Prioritera kantutjämning och mobilprestanda.
+
+- v0.8: bevara separat sidledsrörelse i Gå runt och nya planritningssymboler. Stolsben och fästen får inte sticka genom sittytor. Ändra inte kamerans närplan för att lösa ett geometrifel. Riktig riktad ljussättning återstår.
+- Användaren vill att v1.0 ska vara en stabil, färdig första produktversion, inte en beta med nytt versionsnummer. Planera fler v0.x-milstolpar vid behov. Verifiera iPhone, lokal lagring, modellkompatibilitet, synk, prestanda, backup och grundfunktioner innan stabil release.
