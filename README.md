@@ -1,4 +1,4 @@
-# Bostadslabbet v0.6
+# Bostadslabbet v0.7
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -50,3 +50,10 @@ Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y ver
 - Skrivbordets framsida vid r=0 är +z, i linje med stolar och bokhyllor. Tidigare sparade skrivbord kan behöva roteras 180° för önskad visuell riktning. Inga lagrade modeller ändras.
 - Befintlig Canvas-motor med en djupbuffert i begränsad upplösning (max 600 000 pixlar) för att undvika felaktig överlappning; tidigare polygonritning som reserv. Planritning, möbelmått, rotationer, kamera, synk och lagring oförändrade. Ingen Three.js eller extern grafikmotor ännu.
 - Testat i Chromium med simulerad lokal lagring och fyra skärmstorlekar, samtliga vyer och rotationer, visuell kontroll av nya möbler samt bevarad sparad layout. iPhone-prestanda och riktig PWA-cacheuppdatering återstår.
+
+## Ändringar i v0.7
+- Ny WebGL-renderare med djupbuffert och multisample-kantutjämning när enheten stöder det. Inga externa bibliotek. Canvas-reserven har högre rasterupplösning och mjukare nedskalning. Valbart lokalt kompatibilitetsläge under Grafikinställningar; aktiv renderare visas där. Ny nyckel `bostadslabbet-graphics-v1`.
+- Stiliserad golvvariation, riktade färgtoner och mjuka approximativa kontaktskuggor (inte fysisk realtidsljussättning). Tak i Gå runt; 3D-översikt fortsatt utan tak. Fönster fortfarande schematiska.
+- Nypzoom med två fingrar i 3D. Zoomgräns höjd från 2,1 till 4 gånger standardnivån; plus/minus och mushjul stöds. Enfingersstyrning, planritning, gå-runt-kontroller, sparade modeller, kamerainställningar och publicerad feed bevaras.
+- Chromium-test med tre mobilstorlekar, simulerad lokal lagring, pekhändelser, zoom, vybyte, möbelflytt och kompatibilitetsläge. WebGL-anrop/vertexbuffertar testade med mock, men verklig WebGL-kontext gick inte att starta i testmiljön. GPU-grafik, iPhone-prestanda och riktig PWA-cacheuppdatering återstår att verifiera. Cache v07.
+- Framtida önskemål: generisk schematisk utsikt genom fönster (t.ex. himmel, grönska eller hus) innan eventuell bostadsspecifik utsikt. Märk illustrativ utsikt tydligt; den ska inte påstås vara den verkliga utsikten.
