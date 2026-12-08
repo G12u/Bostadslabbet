@@ -1,4 +1,4 @@
-# Bostadslabbet v0.9
+# Bostadslabbet v0.10
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -73,3 +73,9 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 - Möbelredigeraren har även höjd och färg. Placeringar och befintliga schema v2-modeller bevaras.
 - Möblernas kollisionsvarningar använder delvolymer från samma geometrifunktion som 3D-renderingen för skrivbord, bord, säng, stol, bokhylla och soffa. Testar höjdintervall och orienterade rektanglar med 5 mm tolerans. Övriga typer approximeras av hela möbelvolymen. Rundade hörn approximeras fortfarande av lådor; inte exakt mesh-kollision. Stolar kan gå in under en bordsskiva om benen, sitsen, ryggstödet och andra delar inte träffar bordet. Varningar är rådgivande. Kamera-/gångkollision och väggkontroll oförändrade. Fri höjdplacering av separata objekt ovanpå andra är ännu inte implementerad.
 - JS-syntax kontrollerad, 10 automatiska geometrifall (bl.a. stol under bord, verklig kollision med bordsskiva och ben, låg/hög låda, rotation, symmetri, uppdatering av cache) godkända. Sex malltester med simulerad DOM och localStorage godkända. Ingen faktisk iPhone- eller visuell webbläsartest denna gång. Cache v09. WebGL är fortsatt förstahandsvalet; Canvas är CPU-reserv och kan vara långsammare.
+
+## Ändringar i v0.10
+- 3D-kameran har en flyttbar rotationspunkt. Ett finger roterar som tidigare, två fingrar panorerar och nyper för zoom, Panorera växlar till enfingerspanorering (Shift+drag på dator), Fokusera möbel centrerar och zoomar till vald möbel. Centrera återställer hela bostadsvyn. Ny bostad återställer fokus. Plan- och gångstyrning bevaras.
+- Riktad diffus ljussättning med omgivningsljus, illustrativt dagsljus från modellens största fönster (eller standardriktning). Ljusriktning kan väljas i Grafikinställningar; sparas lokalt i bostadslabbet-light-v1. Inget påstående om verkliga väderstreck eller solförhållanden.
+- Riktade golvskuggor beräknas genom projektion av möblernas komponentvolymer längs ljusvektorn. Två närliggande ljussamplingar ger en lätt mjukare kant; WebGL-stencil och Canvas-mask hindrar överdriven mörkläggning när delar överlappar. Skuggpolygoner cachelagras och klipps mot golvytorna. Ersätter koncentriska kontaktskuggor. Fortfarande approximativa boxvolymer, utan skuggor på väggar/andra möbler eller ljusblockering mellan rum; ingen full shadow-map eller global illumination.
+- JS-syntax, 11 matematiska ljus-/kameratester samt 11 integrationstester med simulerad DOM, pekhändelser, lagring och Canvas-pixelbuffert godkända. Ingen verklig WebGL- eller visuell webbläsartest denna gång. iPhone, GPU-prestanda och riktig publicering/cache återstår. Cache v010. Modellformat, sparade bostäder, bibliotek och feed oförändrade.
