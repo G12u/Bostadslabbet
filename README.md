@@ -1,4 +1,4 @@
-# Bostadslabbet v0.7
+# Bostadslabbet v0.8
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -57,3 +57,13 @@ Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y ver
 - Nypzoom med två fingrar i 3D. Zoomgräns höjd från 2,1 till 4 gånger standardnivån; plus/minus och mushjul stöds. Enfingersstyrning, planritning, gå-runt-kontroller, sparade modeller, kamerainställningar och publicerad feed bevaras.
 - Chromium-test med tre mobilstorlekar, simulerad lokal lagring, pekhändelser, zoom, vybyte, möbelflytt och kompatibilitetsläge. WebGL-anrop/vertexbuffertar testade med mock, men verklig WebGL-kontext gick inte att starta i testmiljön. GPU-grafik, iPhone-prestanda och riktig PWA-cacheuppdatering återstår att verifiera. Cache v07.
 - Framtida önskemål: generisk schematisk utsikt genom fönster (t.ex. himmel, grönska eller hus) innan eventuell bostadsspecifik utsikt. Märk illustrativ utsikt tydligt; den ska inte påstås vara den verkliga utsikten.
+
+## Ändringar i v0.8
+- Separata rörelseknappar för framåt, bakåt, vänster och höger i Gå runt; rotationsknappar behålls. Sidledsrörelser är relativa till blickriktningen men ändrar inte kameravinkel eller pitch. Samma befintliga kollisionskontroll används. Tangentbord: WASD för rörelse, tidigare piltangenter behålls.
+- Korrigerad stolgeometri: matstolarnas ben slutar under sitsens ovansida, ryggstödens fästen flyttade från sittytan och kontorsstolens pelare avslutas under sitsen. Inga ändrade lagrade möbelmått, positioner eller kameraegenskaper.
+- Ny planritningsgrafik med möbelsymboler, golvmaterial, måttlinjer, skalstock, tydligare fönster, läsbara etiketter och markering av vald möbel. Samma skala och koordinater används för rendering och dragning. Befintliga modeller och planredigering bevaras.
+- Chromium-test i tre mobilstorlekar: sidledsrörelser vid flera kameravinklar, väggkollision, dragning och sparande i planvyn, stor vy och återläsning av kamera och modeller. Visuell kontroll i Canvas-reserven visar rena stolsitsar i testvyn. Verklig WebGL och iPhone återstår att verifiera. Cache v08.
+- Avgränsning: ingen ändring av kamerans närplan; det rapporterade problemet var möbelgeometri, inte kameraclip. Kontaktskuggorna är fortfarande approximativa; riktig riktad ljussättning och skuggor planeras senare.
+
+## Vägen till v1.0
+Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör personligt möbelbibliotek, robust bostads- och möbelhantering, mått- och passageverktyg, bättre ljus samt säkerhetskopiering/export och tillförlitliga uppdateringar vara på plats. Genomför regressionstest av alla vyer, import, synk, lagring och iPhone-prestanda; åtgärda blockerande fel innan stabil release. Generisk illustrativ utsikt och integration med bostadsbevakningen är önskvärda men kan prioriteras separat och ska inte hindra en stabil första release om användaren godkänner avgränsningen.
