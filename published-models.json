@@ -91,6 +91,276 @@
           "angle": 3.141592653589793
         }
       }
+    },
+    {
+      "id": "codex-synktest-01",
+      "revision": 1,
+      "model": {
+        "schemaVersion": 2,
+        "id": "codex-synktest-01",
+        "name": "Codex synktest 01",
+        "width": 5,
+        "depth": 5,
+        "height": 2.5,
+        "notes": "Fiktiv testbostad med 25 m² modellerad golvyta (5 × 5 m). Planlösning och inredning är uppskattade för synktestet.",
+        "walls": [
+          {
+            "x1": 0,
+            "z1": 0,
+            "x2": 5,
+            "z2": 0,
+            "exterior": true
+          },
+          {
+            "x1": 5,
+            "z1": 0,
+            "x2": 5,
+            "z2": 5,
+            "exterior": true
+          },
+          {
+            "x1": 5,
+            "z1": 5,
+            "x2": 2.95,
+            "z2": 5,
+            "exterior": true
+          },
+          {
+            "x1": 2.05,
+            "z1": 5,
+            "x2": 0,
+            "z2": 5,
+            "exterior": true
+          },
+          {
+            "x1": 0,
+            "z1": 5,
+            "x2": 0,
+            "z2": 0,
+            "exterior": true
+          },
+          {
+            "x1": 0,
+            "z1": 3.15,
+            "x2": 0.85,
+            "z2": 3.15,
+            "exterior": false
+          },
+          {
+            "x1": 1.7,
+            "z1": 3.15,
+            "x2": 1.9,
+            "z2": 3.15,
+            "exterior": false
+          },
+          {
+            "x1": 1.9,
+            "z1": 3.15,
+            "x2": 1.9,
+            "z2": 5,
+            "exterior": false
+          }
+        ],
+        "windows": [
+          {
+            "x1": 2.4,
+            "z1": 0,
+            "x2": 4.5,
+            "z2": 0
+          }
+        ],
+        "furniture": [
+          {
+            "name": "Säng",
+            "type": "bed",
+            "x": 0.8,
+            "z": 1.3,
+            "w": 1.4,
+            "d": 2,
+            "h": 0.49,
+            "color": "#b4c5c6",
+            "r": 0
+          },
+          {
+            "name": "Skrivbord",
+            "type": "desk",
+            "x": 3.65,
+            "z": 0.6,
+            "w": 2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#e5e2da",
+            "r": 0
+          },
+          {
+            "name": "Matbord",
+            "type": "table",
+            "x": 3.45,
+            "z": 3.55,
+            "w": 1.2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#c7a77e",
+            "r": 0
+          },
+          {
+            "name": "Matstol 1",
+            "type": "chair",
+            "x": 3.12,
+            "z": 2.86,
+            "w": 0.45,
+            "d": 0.45,
+            "h": 0.85,
+            "color": "#c7a77e",
+            "r": 0
+          },
+          {
+            "name": "Matstol 2",
+            "type": "chair",
+            "x": 3.78,
+            "z": 2.86,
+            "w": 0.45,
+            "d": 0.45,
+            "h": 0.85,
+            "color": "#c7a77e",
+            "r": 0
+          },
+          {
+            "name": "Matstol 3",
+            "type": "chair",
+            "x": 3.12,
+            "z": 4.24,
+            "w": 0.45,
+            "d": 0.45,
+            "h": 0.85,
+            "color": "#c7a77e",
+            "r": 180
+          },
+          {
+            "name": "Matstol 4",
+            "type": "chair",
+            "x": 3.78,
+            "z": 4.24,
+            "w": 0.45,
+            "d": 0.45,
+            "h": 0.85,
+            "color": "#c7a77e",
+            "r": 180
+          },
+          {
+            "name": "Diskbänk",
+            "type": "sink",
+            "x": 4.66,
+            "z": 1.52,
+            "w": 0.65,
+            "d": 0.6,
+            "h": 0.9,
+            "color": "#e6e3d9",
+            "r": 90,
+            "fixed": true
+          },
+          {
+            "name": "Spis",
+            "type": "stove",
+            "x": 4.66,
+            "z": 2.16,
+            "w": 0.6,
+            "d": 0.6,
+            "h": 0.9,
+            "color": "#e2ded1",
+            "r": 90,
+            "fixed": true
+          },
+          {
+            "name": "Kyl",
+            "type": "fridge",
+            "x": 4.66,
+            "z": 2.77,
+            "w": 0.6,
+            "d": 0.6,
+            "h": 1.45,
+            "color": "#e2e4e0",
+            "r": 90,
+            "fixed": true
+          },
+          {
+            "name": "Dusch",
+            "type": "shower",
+            "x": 0.47,
+            "z": 4.52,
+            "w": 0.8,
+            "d": 0.8,
+            "h": 2,
+            "color": "#bbd5d9",
+            "r": 0,
+            "fixed": true
+          },
+          {
+            "name": "WC",
+            "type": "wc",
+            "x": 1.43,
+            "z": 4.61,
+            "w": 0.39,
+            "d": 0.65,
+            "h": 0.46,
+            "color": "#f1f0eb",
+            "r": 180,
+            "fixed": true
+          },
+          {
+            "name": "Handfat",
+            "type": "basin",
+            "x": 0.26,
+            "z": 3.65,
+            "w": 0.48,
+            "d": 0.42,
+            "h": 0.82,
+            "color": "#f1f0eb",
+            "r": 90,
+            "fixed": true
+          }
+        ],
+        "walkStart": {
+          "x": 2.5,
+          "z": 4.4,
+          "angle": 3.141592653589793
+        },
+        "floors": [
+          {
+            "x": 0,
+            "z": 0,
+            "w": 5,
+            "d": 3.15,
+            "color": "#e7d4b8"
+          },
+          {
+            "x": 1.9,
+            "z": 3.15,
+            "w": 3.1,
+            "d": 1.85,
+            "color": "#e7d4b8"
+          },
+          {
+            "x": 0,
+            "z": 3.15,
+            "w": 1.9,
+            "d": 1.85,
+            "color": "#cbd3d0"
+          }
+        ],
+        "rooms": [
+          {
+            "name": "Badrum",
+            "x": 0.94,
+            "z": 4.08
+          },
+          {
+            "name": "Kök",
+            "x": 4.15,
+            "z": 1.95
+          }
+        ]
+      }
     }
   ]
 }
