@@ -1,4 +1,4 @@
-# Bostadslabbet v0.4
+# Bostadslabbet v0.5
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -35,5 +35,12 @@ Se `model-example.json`. Meter, x åt höger och z nedåt i planritningen; y ver
 - Publik, skrivskyddad modellfeed i `published-models.json` i repository-roten. Hämta manuellt eller aktivera automatisk hämtning vid öppning/återgång till appen (av som standard). Ingen bakgrundssynk.
 - Format: `{"version":1,"entries":[{"id":"stabilt-feed-id","revision":1,"model":{...modell v2...}}]}`. Lägg till nya poster eller höj revisionen vid ändrat innehåll. Varje id/revision behandlas en gång per lokal installation. Ändringar publiceras som separata alternativ, aldrig som överskrivning. Borttagna, redan hanterade revisioner återimporteras inte.
 - Publicerade filer är synliga för alla; publicera endast avsedda exempel/offentliga data. Inga privata möbleringar eller API-nycklar. Lokala ändringar laddas aldrig upp. Ingen tvåvägssynk eller privat molnbackup.
-- För kodändringar: vanlig ChatGPT har inte direkt GitHub-skrivåtkomst; Codex kan användas med ett auktoriserat repo. Granska ändringar innan merge till main. Behåll lokal lagring v2, appadress, manifest, ikoner och modellformat.
+- För kodändringar: GitHub-skrivåtkomst har verifierats från ChatGPT i en auktoriserad session. Codex är ett alternativ. Använd en separat branch och validera ändringar innan merge till main; skriv inte över användarens data. Behåll lokal lagring v2, appadress, manifest, ikoner och modellformat.
 - Uppdatering: ladda upp index.html, sw.js, README.md och published-models.json till roten. Behåll övriga filer. Cache v04.
+
+## Ändringar i v0.5
+- Mobilgränssnitt med bostadsväljare, visningslägen och kameraknappar direkt kring modellen. Import, synk och bostadshantering samlade under Bostadsbibliotek.
+- Stor vy fyller appfönstret; stäng med knappen eller Escape. Vanliga vyer och möbelfunktioner behålls.
+- Separat horisontell/vertikal inversion och svepkänslighet (50–200 %) för 3D och Gå runt. Standard är exakt v0.4; rotationsknapparnas riktning är oförändrad. Inställningar lagras i `bostadslabbet-camera-v1` och kan återställas separat. Zoomknappar döljs i Gå runt eftersom de inte påverkade kameran där.
+- Modellformat, modellfeed, manifest och tidigare lagringsnycklar oförändrade. Cache v05. Ingen ny grafikmotor eller ändrade möbelmodeller.
+- Testat i Chromium med mobilstorlek, simulerad lokal lagring, pekhändelser och feed. Test av faktisk iPhone/PWA och service worker efter publicering återstår.
