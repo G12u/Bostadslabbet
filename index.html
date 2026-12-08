@@ -10,7 +10,7 @@ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(
 .catalog-row select{flex:1;min-width:0;width:0;text-overflow:ellipsis}.fields select{width:100%;min-width:0}.fields input[type=color]{display:block;width:100%;height:44px;background:white;border:1px solid var(--line);border-radius:8px;padding:4px}.fields input{min-width:0}
 #panOrbit[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}#focusOrbit{white-space:nowrap}#lightDirection{max-width:100%}
 #measurePlan[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}#measureStatus{font-weight:600;color:var(--accent)}
-</style><main><header><div><h1>Bostadslabbet</h1><small class="version">Version 0.12 · planera i skala</small></div></header>
+</style><main><header><div><h1>Bostadslabbet</h1><small class="version">Version 0.12.1 · planera i skala</small></div></header>
 <section class="panel viewer" id="viewer" aria-label="Bostadsvy"><div class="viewer-top"><select id="library" aria-label="Sparade bostäder"></select><button id="expandView" aria-pressed="false">⛶ Stor vy</button></div><div class="view-toolbar"><div class="view-tabs" role="group" aria-label="Visningsläge"><button data-mode="orbit" class="active">3D</button><button data-mode="plan">Planritning</button><button data-mode="walk">Gå runt</button></div><div class="view-tools" id="zoomTools"><button id="minus" aria-label="Zooma ut">−</button><button id="plus" aria-label="Zooma in">+</button></div></div><div class="stage"><canvas id="scene" aria-label="Interaktiv modell av bostaden"></canvas><div class="hint" id="hint">Om modellen är tom körs inte JavaScript i förhandsvisningen. Öppna webbappen i Safari.</div></div><div class="viewer-footer"><div class="bar" id="orbitButtons"><button id="ol">↶ Vrid</button><button id="or">Vrid ↷</button><button id="tilt">Vinkla</button><button id="panOrbit" aria-pressed="false">Panorera</button><button id="focusOrbit">Fokusera möbel</button></div><div class="bar" id="nudge" style="display:none"><button data-nudge="left">←</button><button data-nudge="up">↑</button><button data-nudge="down">↓</button><button data-nudge="right">→</button><small>Flytta 10 cm</small><button id="measurePlan" aria-pressed="false">Mät</button><button id="clearMeasure" hidden>Rensa mått</button></div><div id="walk" class="walk"><div class="walk-directions" role="group" aria-label="Gå i fyra riktningar"><button class="forward" data-move="forward" aria-label="Gå framåt">↑</button><button class="side-left" data-move="strafeLeft" aria-label="Gå åt vänster">←</button><button class="back" data-move="back" aria-label="Gå bakåt">↓</button><button class="side-right" data-move="strafeRight" aria-label="Gå åt höger">→</button></div><div class="walk-turn" role="group" aria-label="Vrid kameran"><button data-move="left" aria-label="Vrid vänster">↶<small>Vrid</small></button><button data-move="right" aria-label="Vrid höger">↷<small>Vrid</small></button></div></div><button id="home">Centrera</button></div><div class="viewer-meta"><strong id="title"></strong><small id="area"></small><p class="notice" id="status"></p><p class="notice" id="measureStatus" hidden role="status"></p></div></section>
 <section class="panel library-panel"><details id="libraryPanel"><summary>Bostadsbibliotek · import och synk</summary><div class="bar"><button id="pasteModel" class="active">Importera från urklipp</button><button id="syncModels">Hämta publicerade bostäder</button></div><details id="syncSettings"><summary>Automatisk hämtning</summary><label><input id="autoSync" type="checkbox"> Hämta nya publicerade modeller när appen öppnas</label><p class="notice">Det gemensamma biblioteket är publikt. Dina egna ändringar, borttagningar och lokala modeller skickas aldrig dit.</p></details><p class="notice" id="syncMsg" role="status" aria-live="polite" hidden></p><p class="notice" id="quickMsg" role="status" aria-live="polite" hidden></p><div id="pasteFallback" hidden><label for="quickJson">Klistra in bostadsmodell eller modellänk</label><textarea id="quickJson" spellcheck="false" placeholder="Tryck länge och välj Klistra in"></textarea><div class="bar"><button id="quickLoad">Importera modell</button><button id="quickCancel">Avbryt</button></div></div><div class="bar"><button id="saveAs">Spara som nytt alternativ</button><button id="deleteHome" style="color:#a03939" aria-label="Ta bort vald sparad bostad">Ta bort bostad</button></div><p class="notice" id="libraryMsg" role="status" aria-live="polite" hidden></p><button id="reset">Återställ Bodalsvägen</button></details></section>
 <section class="panel camera-panel"><details id="cameraPanel"><summary>Kamerainställningar</summary><p class="notice">Ändra hur svepningarna känns i respektive vy. Standard är samma styrning som i v0.4. Rotationsknapparna påverkas inte.</p><div class="camera-grid"><div class="camera-group"><h3>3D</h3><label><input id="orbitX" type="checkbox"> Invertera horisontella svep</label><label><input id="orbitY" type="checkbox"> Invertera vertikala svep</label><div class="range-caption"><span>Känslighet</span><output id="orbitValue" for="orbitSpeed">100 %</output></div><input id="orbitSpeed" type="range" min="50" max="200" step="10" value="100" aria-label="Känslighet 3D"></div><div class="camera-group"><h3>Gå runt</h3><label><input id="walkX" type="checkbox"> Invertera horisontella svep</label><label><input id="walkY" type="checkbox"> Invertera vertikala svep</label><div class="range-caption"><span>Känslighet</span><output id="walkValue" for="walkSpeed">100 %</output></div><input id="walkSpeed" type="range" min="50" max="200" step="10" value="100" aria-label="Känslighet Gå runt"></div></div><button id="resetCamera">Återställ kamerainställningar</button><p class="notice" id="cameraMsg" role="status" hidden></p></details></section>
@@ -259,13 +259,24 @@ function productParts(f){
    const profile=[[.64,.18,.46,.075],[.58,.145,.515,.075],[.52,.115,.57,.075],[.48,.095,.625,.075],[.46,.08,.68,.075],[.47,.065,.735,.075],[.50,.05,.79,.075],[.55,.035,.845,.075],[.59,.025,.90,.075],[.57,.026,.95,.05]];
    for(const [W,Z,Y,H] of profile){q((1-W)/2,Z+.045,W,.085,Y,H,c,.042,.006);
      q(.458,Z,.084,.06,Y-.006,H+.004,frame,.013,.004);
-     for(const k of [-1,1]){const x=k<0?.5-W*.45:.5+.045,ww=W*.40-.045;
-       q(x,Z+.017,ww,.038,Y+.020,.022,metal,.007,.003);
-       q(k<0?.5-W*.40:.5+W*.40-.035,Z+.012,.035,.048,Y+.014,.048,frame,.006,.003);
+     // Mirror each rear rib about the centre plane. Keep the grey inserts
+     // behind the upholstery and inset from its rounded outer edges.
+     const ribStart=.5-W*.37,ribWidth=W*.37-.038;
+     for(const side of [-1,1]){
+       const mirror=(x,width)=>side<0?x:1-x-width;
+       q(mirror(ribStart,ribWidth),Z+.014,ribWidth,.032,Y+.020,.022,metal,.007,.003);
+       q(mirror(ribStart-.006,.035),Z+.009,.035,.048,Y+.014,.048,frame,.006,.003);
      }
    }
    q(.395,.11,.21,.11,.36,.15,frame,.025,.009);
-   for(const X of [.035,.865]){q(X,.38,.10,.14,.35,.28,frame,.024,.008);q(X+.012,.34,.076,.10,.56,.14,frame,.018,.005);q(X-.012,.30,.124,.41,.69,.041,dark,.025,.009);}
+   // Arm assemblies connect to the under-seat housing, not the visible cushion.
+   for(const side of [-1,1]){
+     const mirror=(x,width)=>side<0?x:1-x-width;
+     q(mirror(.065,.245),.40,.245,.15,.345,.052,frame,.022,.008);
+     q(mirror(.035,.10),.38,.10,.14,.35,.28,frame,.024,.008);
+     q(mirror(.047,.076),.34,.076,.12,.56,.15,frame,.018,.005);
+     q(mirror(.023,.124),.30,.124,.41,.695,.041,dark,.025,.009);
+   }
  }else if(def.kind==='monitor'){
    const N=13,radius=1.8*w/def.w,bodyH=h*.70,bottom=h-bodyH,thickness=Math.min(.013,d*.075);
    const sag=x=>radius-Math.sqrt(Math.max(0,radius*radius-x*x)),dz=sag(w/2),backZ=Math.max(.012,d*.38-dz/2);
@@ -274,8 +285,14 @@ function productParts(f){
      const bezel=Math.min(.0025,w*.006),front=.0025;
      add(w/2+mid-len/2,z+thickness/2-front*.25,len+.0004,front,bottom+bezel,bodyH-bezel*2,'#19252c',.0006,.00015,angle);
    }
-   q(.35,.03,.30,.94,0,.022,c,.006,.002);q(.425,.025,.15,.22,.022,.69,c,.009,.003);
-   q(.40,.16,.20,.25,.46,.20,'#59656a',.023,.006);q(.437,.115,.126,.055,.49,.15,'#556a73',.014,.004);
+   // +z is the viewing side. The entire upright and attachment stay
+   // behind the centre panel's rear face, with a tiny inset for connection.
+   const rear=backZ-thickness/2,join=rear+thickness*.18;
+   const uprightZ=Math.max(0,Math.min(d*.025,rear*.12)),uprightD=Math.max(.001,Math.min(d*.22,rear-uprightZ-thickness*.25));
+   q(.35,.03,.30,.94,0,.022,c,.006,.002);
+   add(w*.425,uprightZ,w*.15,uprightD,h*.020,h*.59,c,.009,.003);
+   const mountZ=uprightZ+uprightD*.55;
+   add(w*.40,mountZ,w*.20,Math.max(.001,join-mountZ),h*.46,h*.20,'#59656a',.009,.003);
  }else if(def.kind==='shelf'){
    const t=Math.min(.018,w*.09,d*.10,h*.08),back=Math.min(.004,d*.05),plinth=h*.075;
    add(0,0,t,d,0,h,c,.002,.001);add(w-t,0,t,d,0,h,c,.002,.001);
