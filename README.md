@@ -1,4 +1,4 @@
-# Bostadslabbet v0.11
+# Bostadslabbet v0.12
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -86,3 +86,10 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 - Valfri `lift` på placerad möbel anger underkantens höjd över golv i meter (default 0, utelämnas vid noll). Samma höjd används i 3D, delkollisioner, skuggor och möbelfokus. Planvyn ritar högre placerade objekt sist. Enkelt föremål finns som malltyp. Fri höjdplacering, ingen gravitation eller automatisk fästning. Varnar över takhöjd; tidigare generiska kollisionsapproximationer kvarstår.
 - 10 matematiska tester och 16 integreringstester med simulerad DOM, pekhändelser, lagring och Canvas-pixelbuffert godkända. Inte visuellt testad i webbläsare eller verklig WebGL/iPhone. Cache v011; feeden och tidigare lagringsnycklar oförändrade.
 - Nästa föreslagna milstolpe: v0.12 specifika produktmodeller (Embody som första mål, sedan exempelvis ultrawide-skärm och BILLY). Skapa tydligt stiliserade modeller med kontrollerade mått, återanvändbara via möbelbiblioteket, utan att förväxla dem med tillverkarens exakta CAD. Om produktens mått eller utförande är okända, märk uppskattningar. Utsikt, bostadshantering och stabilisering flyttas en milstolpe fram; v1.0 är fortfarande en kvalitetsgräns, inte ett datum.
+
+## Ändringar i v0.12
+- Specifika produktmodeller i möbelväljaren: Herman Miller Embody (74,93 × 73,66 × 110,49 cm), Samsung Odyssey OLED G8 G85SB (81,36 × 19,28 × 52,23 cm inklusive stativ, 1800R), vit låg BILLY (80 × 28 × 106 cm) samt ett tomt exempelskrivbord med T-ben (200 × 80 × 75 cm). Mått för Embody, G8 och BILLY hämtade från tillverkarsidorna länkade i PRODUCT_MODELS. Embody har ett antaget grafit/svart utförande och standardhöjd. Skrivbordets konstruktion och höjd är exempel, inte verifierad mot användarens möbel.
+- Original stiliserad geometri, inte tillverkarens CAD. Embody har skulpterad ryggprofil, bakre stödstruktur, armstöd och femhjulsbas. G8 har segmenterad böjd panel, silverhölje och stativ; BILLY har två justerbara hyllplan, botten och sockel. Skrivbordet saknar inbyggda skärmtillbehör. Färg och mått kan anpassas; detaljproportioner är approximativa.
+- Produktregistret PRODUCT_MODELS och productParts ger återanvändbara modelltyper med stabila ID:n. Samma geometri används för 3D-rendering, delkollision och skuggor. Planvyn har särskilda symboler. Produktmodellernas typ-ID bevaras i personliga mallar, bostäder och JSON-export. Nya produkttyper kräver en kodpublicering, men ingen ny renderer. Extern modellimport och automatiskt produktlänk-till-3D finns inte ännu.
+- Fiktiv Produktstudio v0.12 publicerad i feeden med fyra färdigplacerade modeller, G8 på bordet; alla tidigare feedposter bevarade. Befintliga bostäder och standardmöbler ändras inte automatiskt. Cache v012.
+- 19 geometritester, 21 integrationstester med simulerad DOM, lagring och Canvas-pixelbuffert samt studions parvisa kollisionstest godkända. Ingen verklig visuell WebGL-test; faktisk iPhone-rendering, utseende, prestanda och publicering återstår att verifiera. Nästa milstolpe: utsikt och omgivningsmiljö.
