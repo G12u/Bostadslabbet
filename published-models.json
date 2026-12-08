@@ -361,6 +361,170 @@
           }
         ]
       }
+    },
+    {
+      "id": "chatgpt-synktest-01",
+      "revision": 1,
+      "model": {
+        "schemaVersion": 2,
+        "id": "chatgpt-synktest-01",
+        "name": "ChatGPT synktest 01",
+        "width": 4,
+        "depth": 6,
+        "height": 2.5,
+        "notes": "Fiktiv testmodell på 24 m² för direktpublicering från ChatGPT. Inga personliga uppgifter.",
+        "walls": [
+          {
+            "x1": 0,
+            "z1": 0,
+            "x2": 4,
+            "z2": 0,
+            "exterior": true
+          },
+          {
+            "x1": 4,
+            "z1": 0,
+            "x2": 4,
+            "z2": 6,
+            "exterior": true
+          },
+          {
+            "x1": 4,
+            "z1": 6,
+            "x2": 2.7,
+            "z2": 6,
+            "exterior": true
+          },
+          {
+            "x1": 1.8,
+            "z1": 6,
+            "x2": 0,
+            "z2": 6,
+            "exterior": true
+          },
+          {
+            "x1": 0,
+            "z1": 6,
+            "x2": 0,
+            "z2": 0,
+            "exterior": true
+          }
+        ],
+        "windows": [
+          {
+            "x1": 1.75,
+            "z1": 0,
+            "x2": 3.75,
+            "z2": 0
+          }
+        ],
+        "furniture": [
+          {
+            "name": "Säng",
+            "type": "bed",
+            "x": 0.8,
+            "z": 1.1,
+            "w": 1.4,
+            "d": 2,
+            "h": 0.49,
+            "color": "#b4c5c6",
+            "r": 0
+          },
+          {
+            "name": "Skrivbord",
+            "type": "desk",
+            "x": 2.9,
+            "z": 0.45,
+            "w": 2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#e5e2da",
+            "r": 0
+          },
+          {
+            "name": "Kontorsstol",
+            "type": "chair",
+            "x": 2.9,
+            "z": 1.25,
+            "w": 0.58,
+            "d": 0.58,
+            "h": 1,
+            "color": "#667a71",
+            "r": 180
+          },
+          {
+            "name": "Bokhylla",
+            "type": "shelf",
+            "x": 0.19,
+            "z": 3,
+            "w": 0.8,
+            "d": 0.28,
+            "h": 1.06,
+            "color": "#eae6d9",
+            "r": 90
+          },
+          {
+            "name": "Matbord",
+            "type": "table",
+            "x": 2.9,
+            "z": 3.8,
+            "w": 1.2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#c7a77e",
+            "r": 0
+          },
+          {
+            "name": "Matstol 1",
+            "type": "chair",
+            "x": 2.57,
+            "z": 3.1,
+            "w": 0.42,
+            "d": 0.45,
+            "h": 0.82,
+            "color": "#e1d9c9",
+            "r": 0
+          },
+          {
+            "name": "Matstol 2",
+            "type": "chair",
+            "x": 3.23,
+            "z": 3.1,
+            "w": 0.42,
+            "d": 0.45,
+            "h": 0.82,
+            "color": "#e1d9c9",
+            "r": 0
+          },
+          {
+            "name": "Matstol 3",
+            "type": "chair",
+            "x": 2.57,
+            "z": 4.5,
+            "w": 0.42,
+            "d": 0.45,
+            "h": 0.82,
+            "color": "#e1d9c9",
+            "r": 180
+          },
+          {
+            "name": "Matstol 4",
+            "type": "chair",
+            "x": 3.23,
+            "z": 4.5,
+            "w": 0.42,
+            "d": 0.45,
+            "h": 0.82,
+            "color": "#e1d9c9",
+            "r": 180
+          }
+        ],
+        "walkStart": {
+          "x": 2.25,
+          "z": 5.6,
+          "angle": 3.141592653589793
+        }
+      }
     }
   ]
 }
