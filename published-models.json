@@ -91,6 +91,157 @@
           "angle": 3.141592653589793
         }
       }
+    },
+    {
+      "id": "codex-synktest-01",
+      "revision": 1,
+      "model": {
+        "schemaVersion": 2,
+        "id": "codex-synktest-01",
+        "name": "Codex synktest 01",
+        "width": 5,
+        "depth": 5,
+        "height": 2.5,
+        "notes": "Påhittad testbostad med rektangulär golvyta på 25 m² (5 × 5 m).",
+        "walls": [
+          {
+            "x1": 0,
+            "z1": 0,
+            "x2": 5,
+            "z2": 0,
+            "exterior": true
+          },
+          {
+            "x1": 5,
+            "z1": 0,
+            "x2": 5,
+            "z2": 5,
+            "exterior": true
+          },
+          {
+            "x1": 5,
+            "z1": 5,
+            "x2": 2.45,
+            "z2": 5,
+            "exterior": true
+          },
+          {
+            "x1": 1.55,
+            "z1": 5,
+            "x2": 0,
+            "z2": 5,
+            "exterior": true
+          },
+          {
+            "x1": 0,
+            "z1": 5,
+            "x2": 0,
+            "z2": 0,
+            "exterior": true
+          }
+        ],
+        "windows": [
+          {
+            "x1": 2.4,
+            "z1": 0,
+            "x2": 4.5,
+            "z2": 0
+          }
+        ],
+        "furniture": [
+          {
+            "name": "Säng",
+            "type": "bed",
+            "x": 0.8,
+            "z": 1.3,
+            "w": 1.4,
+            "d": 2,
+            "h": 0.49,
+            "color": "#b4c5c6",
+            "r": 0
+          },
+          {
+            "name": "Skrivbord",
+            "type": "desk",
+            "x": 3.65,
+            "z": 0.6,
+            "w": 2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#e5e2da",
+            "r": 0
+          },
+          {
+            "name": "Matbord",
+            "type": "table",
+            "x": 3.45,
+            "z": 3.15,
+            "w": 1.2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#c7a77e",
+            "r": 0
+          },
+          {
+            "name": "Matstol",
+            "type": "chair",
+            "x": 3.12,
+            "z": 2.45,
+            "w": 0.45,
+            "d": 0.45,
+            "h": 0.85,
+            "color": "#c7a77e",
+            "r": 180
+          },
+          {
+            "name": "Matstol",
+            "type": "chair",
+            "x": 3.78,
+            "z": 2.45,
+            "w": 0.45,
+            "d": 0.45,
+            "h": 0.85,
+            "color": "#c7a77e",
+            "r": 180
+          },
+          {
+            "name": "Matstol",
+            "type": "chair",
+            "x": 3.12,
+            "z": 3.85,
+            "w": 0.45,
+            "d": 0.45,
+            "h": 0.85,
+            "color": "#c7a77e",
+            "r": 0
+          },
+          {
+            "name": "Matstol",
+            "type": "chair",
+            "x": 3.78,
+            "z": 3.85,
+            "w": 0.45,
+            "d": 0.45,
+            "h": 0.85,
+            "color": "#c7a77e",
+            "r": 0
+          }
+        ],
+        "walkStart": {
+          "x": 2,
+          "z": 4.4,
+          "angle": 3.141592653589793
+        },
+        "floors": [
+          {
+            "x": 0,
+            "z": 0,
+            "w": 5,
+            "d": 5,
+            "color": "#e7d4b8"
+          }
+        ]
+      }
     }
   ]
 }
