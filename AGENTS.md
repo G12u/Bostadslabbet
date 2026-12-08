@@ -4,7 +4,7 @@
 
 - Omvandla bostadsritningar till interaktiva 3D-modeller som går att utforska och möblera. Ritningar tolkas till modell-JSON. Dagens app körs statiskt i webbläsaren.
 - Utveckla för iPhone i första hand. Kontrollera appen både i Safari och när den öppnas som PWA från hemskärmen.
-- Stöd planritning, roterbar 3D-vy och förstapersonsperspektivet Gå runt. Vyerna delar samma modell. v0.6 ritar dem i Canvas med rundade möbelpolygoner och begränsad djupbuffert för korrekt överlappning.
+- Stöd planritning, roterbar 3D-vy och förstapersonsperspektivet Gå runt. Vyerna delar samma modell. v0.7 använder WebGL med kantutjämning om möjligt och Canvas med djupbuffert som reserv; 2D-planen använder Canvas. Bevara grafikvalet i bostadslabbet-graphics-v1.
 - Behåll de styrningsriktningar användaren har testat och godkänt som standard. Från v0.5 kan användaren invertera varje svepaxel och ändra känslighet separat i 3D och Gå runt; bevara inställningarna i bostadslabbet-camera-v1. Knapparnas riktningar påverkas inte. Bevara horisontella svep och rotationsknappar separat i 3D-vyn och Gå runt. I Gå runt betyder svep nedåt att blicken går uppåt, och svep uppåt att blicken går nedåt. Centrera återställer blicken.
 - Sikta på en stilren arkitektonisk 3D-miniatyr med igenkännbara möbler, rundade former, naturliga material och mjuka skuggor. Håll uttrycket stiliserat och undvik fotorealism.
 
@@ -21,4 +21,6 @@
 
 - För koduppdateringar: använd avgränsad branch, validera ändringarna och publicera appkod och cacheversion tillsammans. Ändra inte feeden i orelaterade koduppdateringar.
 
-- Möbler i v0.6: bibehåll angivna fotavtryck, rotation och lagringsformat. För skrivbord, stolar och bokhyllor betyder rotation 0 att framsidan vetter åt +z. Ändra inte gamla möbleringars lagrade rotation automatiskt. Full ny grafikmotor och ljussättning är planerad senare.
+- Möbler i v0.6: bibehåll angivna fotavtryck, rotation och lagringsformat. För skrivbord, stolar och bokhyllor betyder rotation 0 att framsidan vetter åt +z. Ändra inte gamla möbleringars lagrade rotation automatiskt. v0.7 inför WebGL, enkla kontaktskuggor och tak; fysisk ljussättning är fortfarande framtida.
+
+- v0.7: bevara nypzoom i 3D (max 4×), tak i Gå runt och befintliga kamerariktningar. Framtida fönsterutsikt kan börja med generisk himmel, grönska och hus, tydligt illustrativ snarare än verklig utsikt. Prioritera kantutjämning och mobilprestanda.
