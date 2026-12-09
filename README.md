@@ -1,4 +1,4 @@
-# Bostadslabbet v0.13
+# Bostadslabbet v0.13.1
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -112,3 +112,8 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 - Bostäder / 3D-verktyg i sidhuvudet. Befintliga externa modellfunktioner flyttade till verktygsfliken, lokal optimerare inbäddad och laddas vid behov. 2k/5k/10k/20k målnivåer, importera resultat direkt via kontrollerad same-origin postMessage utan mellanfil, eller spara separat. Ingen uppladdning av privat modell. Max 20k trianglar per importerad modell, 200k i lokalt bibliotek (20 modeller), 120k externa trianglar i Three.js-scenen och 40k i äldre WebGL; reservmodeller vid överskridande/Canvas. Ingen uppmätt mobilgräns. Tidigare tillgångar och referenser bevaras.
 - Valbar prestandamätning: ungefärlig frekvens för faktiskt anropad rendering under rörelse och CPU-tid per renderanrop, inte GPU-tid eller garanterad skärm-FPS. Three.js rapporterar också trianglar/draw calls. Referensenhet iPhone 16 Plus, mål 60 bilder/s under rörelse, ännu ej uppmätt.
 - Sex meshbufferttester, 13 simulerade apptester (inkl. återanvändning av scen, planvy och fallback) samt JS-syntax- och snapshotkontroller godkända. Ingen verklig WebGL 2/iPhone-visuell testning eller prestandajämförelse, ny direktimport ännu ej körd i verklig webbläsare. Cache v013. Bostadsfeed oförändrad. Nästa v0.14: utsikt/omgivning, sedan v0.15 bostadshantering och v0.16 backup/stabilitet.
+
+## Ändringar i v0.13.1
+- Mobiltest av v0.13 bekräftar att Three.js renderar på iPhone 16 Plus. Användaren rapporterar bättre prestanda och visuellt resultat, men ryck vid små kameragester i båda motorerna. Skärminspelning visar oregelbundna bildväxlingar vid små svep, men saknar touchmarkörer/tidsstämplade inputhändelser; grundorsak ej säkerställd.
+- Orbit och gå-runt använder nu direkta Touch Events på touch-enheter med icke-passiva lyssnare och preventDefault från touchstart. Pointer Events för touch ignoreras i dessa två lägen för att undvika dubbelrörelse; mus, penna och planvyn behåller Pointer Events. Slutposition vid touchend tas med om den avviker mer än 0,5 CSS-pixel. Ingen ändring av känslighet, invertering eller kameraformler. Rendering fortsatt samlad med requestAnimationFrame.
+- 15 simulerade inputtester godkända: små deltan, slutdelta, dubbla event, pinch/pan, övergång till ett finger, cancel, gå-runt, invertering, mus och plan. Faktisk iOS-touchrespons behöver verifieras. Cache v0131. Inga ändringar av grafikmotorer, bostadsdata eller tillgångar.
