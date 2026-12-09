@@ -2718,7 +2718,7 @@
         "depth": 8.3,
         "height": 2.5,
         "source": "https://www.hemnet.se/bostad/lagenhet-2rum-baggeby-lidingo-kommun-bodalsvagen-2a-21774045",
-        "notes": "Planlösning och mått från tidigare ritningstolkning; 39 m² enligt annonsen. Fasta material och inredning inspirerade av de tillhandahållna annonsbilderna, främst de utan AI-märkning: varm ekparkett, träbänk, släta vita köksfronter, svart mikro/ugn, vitt kakel, mörkgrå klinker, svart kommod, spegelskåp, rundad dusch, elementskydd, ljus hallklinker. Exakta mått, placeringar och kulörer är uppskattade. Egna möbler är möbleringsförslag. Ingen verifierad tvättmaskin eller diskmaskinplacering; inte tillagd. Generisk omgivning, inte verklig utsikt. v0.17.2: BILLY flyttad 20 cm längs vänster vägg och 6 cm närmare väggen för att undvika säng och garderob. Köksugnens front byggd med separata ytor. v0.18: Nya organiska standardmöbler, ek- och tygmaterial, dubbel diskho, socklar, hallens hatthylla, belysningsarmaturer och eluttag. Gardiner, matta, växt, vas, böcker och skrivbordstillbehör är flyttbara inredningsförslag, inte bekräftade befintliga föremål. Tvättmaskin/diskmaskin finns i möbelbiblioteket, men har inte placerats här eftersom annonsbilderna inte visar dem. Omgivningen fortfarande generell.",
+        "notes": "Planlösning och mått från tidigare ritningstolkning; 39 m² enligt annonsen. Fasta material och inredning inspirerade av de tillhandahållna annonsbilderna, främst de utan AI-märkning: varm ekparkett, träbänk, släta vita köksfronter, svart mikro/ugn, vitt kakel, mörkgrå klinker, svart kommod, spegelskåp, rundad dusch, elementskydd, ljus hallklinker. Exakta mått, placeringar och kulörer är uppskattade. Egna möbler är möbleringsförslag. Ingen verifierad tvättmaskin eller diskmaskinplacering; inte tillagd. Generisk omgivning, inte verklig utsikt. v0.17.2: BILLY flyttad 20 cm längs vänster vägg och 6 cm närmare väggen för att undvika säng och garderob. Köksugnens front byggd med separata ytor. v0.18: Nya organiska standardmöbler, ek- och tygmaterial, dubbel diskho, socklar, hallens hatthylla, belysningsarmaturer och eluttag. Gardiner, matta, växt, vas, böcker och skrivbordstillbehör är flyttbara inredningsförslag, inte bekräftade befintliga föremål. Tvättmaskin/diskmaskin finns i möbelbiblioteket, men har inte placerats här eftersom annonsbilderna inte visar dem. Omgivningen fortfarande generell. Kökets långa bänk/överskåp kortade 10 cm i modellen för att undvika överlapp med sovrumsgarderoben; skåpmåtten är fortfarande uppskattade. Rundare porslin, nedsänkt handfat, böjd duschslang och skjutgarderobens handtag är modellering utifrån fotoreferensen.",
         "floors": [
           {
             "x": 1.8,
@@ -3120,16 +3120,17 @@
             "w": 2.5,
             "d": 0.58,
             "h": 2.2,
-            "color": "#e2dfd5",
+            "color": "#eeece5",
             "r": 0,
-            "fixed": true
+            "fixed": true,
+            "finish": "bodal-wardrobe"
           },
           {
             "name": "Kök – diskbänk",
             "type": "sink",
             "x": 2.12,
-            "z": 3.42,
-            "w": 2.55,
+            "z": 3.37,
+            "w": 2.45,
             "d": 0.6,
             "h": 0.9,
             "color": "#f2f0e9",
@@ -3244,8 +3245,8 @@
             "name": "Överskåp (uppskattade)",
             "type": "wall-cabinet",
             "x": 2.005,
-            "z": 3.42,
-            "w": 2.55,
+            "z": 3.37,
+            "w": 2.45,
             "d": 0.35,
             "h": 1.02,
             "lift": 1.46,
@@ -3438,7 +3439,7 @@
             "fixed": false
           },
           {
-            "name": "Gardinkappa vardagsrum 1",
+            "name": "Gardin vardagsrum 1",
             "type": "curtain",
             "x": 5.77,
             "z": 5.08,
@@ -3451,7 +3452,7 @@
             "fixed": false
           },
           {
-            "name": "Gardinkappa vardagsrum 2",
+            "name": "Gardin vardagsrum 2",
             "type": "curtain",
             "x": 5.77,
             "z": 7.28,
