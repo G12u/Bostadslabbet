@@ -2,7 +2,7 @@
    Coordinates are metres, local +z is the front. Geometry, not photo billboards.
    Shapes are lofted, swept or draped; low-cost collision bounds are separate. */
 function homeDetailSupported(f){
- return ['table','bed','sofa','rug','curtain','pendant','plant','vase','outlet','washer','dishwasher','keyboard','mouse','coat-rack','ceiling-light','book-stack'].includes(f.type)||
+ return (f.type==='sink'&&f.finish==='bodal-kitchen'&&f.w>=1&&f.d>=.45&&f.h>=.60)||['table','bed','sofa','rug','curtain','pendant','plant','vase','outlet','washer','dishwasher','keyboard','mouse','coat-rack','ceiling-light','book-stack'].includes(f.type)||
  (f.type==='chair'&&!/kontor|skrivbord/i.test(f.name)&&!(f.w>=.54&&f.d>=.54&&f.h>=.95));
 }
 function homeDetail(f,emit,bound=null){
@@ -29,7 +29,7 @@ function homeDetail(f,emit,bound=null){
  function cushion(x,z,W,D,y,H,col,e=.55){profile(x,z,W,D,[[y,.83,.80],[y+H*.11,.96,.96],[y+H*.42,1,1,0,0,.012],[y+H*.74,.97,.96,0,0,.01],[y+H*.92,.80,.79],[y+H,.32,.34]],col,'fabric',32,e);}
  // A closed cloth shell: smoothly shaded crown, thick fabric edge and underside.
  function cloth(x0,z0,W,D,yAt,col,thick){
-  const nx=32,nz=26,grid=[];for(let j=0;j<=nz;j++){let v=j/nz;const row=[];for(let i=0;i<=nx;i++){const u=i/nx;row.push([x0+u*W,yAt(u,v),z0+v*D]);}grid.push(row);}
+  const nx=24,nz=20,grid=[];for(let j=0;j<=nz;j++){let v=j/nz;const row=[];for(let i=0;i<=nx;i++){const u=i/nx;row.push([x0+u*W,yAt(u,v),z0+v*D]);}grid.push(row);}
   const down=p=>[p[0],Math.max(0,p[1]-thick),p[2]];
   if(bound){shapeBound(grid.flat().flatMap(p=>[p,down(p)]));return;}
   const n=(j,i)=>unit(cross(sub(grid[Math.min(nz,j+1)][i],grid[Math.max(0,j-1)][i]),sub(grid[j][Math.min(nx,i+1)],grid[j][Math.max(0,i-1)])));
@@ -37,7 +37,26 @@ function homeDetail(f,emit,bound=null){
   const edge=[...grid[0],...grid.slice(1).map(r=>r[nx]),...grid[nz].slice(0,nx).reverse(),...grid.slice(1,nz).reverse().map(r=>r[0])];for(let i=0;i<edge.length;i++){const a=edge[i],b=edge[(i+1)%edge.length];face([a,down(a),down(b),b],col,'fabric');}
  }
 
- if(f.type==='table'){
+ if(f.type==='sink'){
+  // Cut-out counter and two hollow stainless bowls (not black/grey discs on a solid top).
+  const ct=Math.min(.036,h*.05),rimY=h+.003,depth=Math.min(.17,h*.21),center=w*.45,span=Math.min(.78,w*.59),left=center-span/2,right=center+span/2,z0=d*.15,z1=d*.82,split=left+span*.43,bar=.035,basinZ=(z0+z1)/2;
+  block(0,0,0,w,h*.085,d*.87,'#d4d0c8');block(.003,h*.085,.003,w-.006,h*.64,d*.88,c);
+  block(0,h*.725,0,w,h*.22,d*.11,c);block(0,h*.725,d*.85,w,h*.22,d*.07,c);
+  // Four solid counter pieces leave an actual central opening; center web bridges bowls.
+  for(const [x,z,W,D] of [[0,0,left,d],[right,0,w-right,d],[left,0,span,z0],[left,z1,span,d-z1],[split-bar/2,z0,bar,z1-z0]])block(x,h-ct,z,W,ct,D,'#a16d43','wood',.24);
+  const bays=[[left,split-bar/2],[split+bar/2,right]];
+  for(const [a,b] of bays){const X=(a+b)/2,W=b-a,D=z1-z0,make=(y,s)=>ring(X,y,basinZ,W*s/2,D*s/2,36,.40);
+   loft([make(h+.001,1.05),make(rimY,1.02),make(rimY,.92),make(h-.016,.90),make(h-depth+.025,.76),make(h-depth,.69)],steel,'metal',false);
+   const p=make(h-depth,.69);for(let i=0;i<p.length;i++)face([[X,h-depth,basinZ],p[(i+1)%p.length],p[i]],'#a4adae','metal');
+   lathe(X,basinZ,[[h-depth+.002,.029],[h-depth+.006,.031],[h-depth+.007,.023]],'#7f8a8a','metal',24);lathe(X,basinZ,[[h-depth+.009,.012],[h-depth+.011,.012]],'#394444','darkglass',16);
+  }
+  const n=Math.max(2,Math.round(w/.60));
+  for(let i=0;i<n;i++){const X=i*w/n+.004,W=w/n-.008;if(i===n-1){for(let j=0;j<3;j++)block(X,h*(.10+j*.277),d*.927,W,h*.268,d*.070,c);}else block(X,h*.105,d*.927,W,h*.817,d*.070,c);}
+  const fx=split-.02,fz=d*.07;
+  lathe(fx,fz,[[h,.025],[h+.008,.026],[h+.020,.019]],steel,'metal',28);
+  tube([[fx,h+.016,fz],[fx,h+.16,fz],[fx,h+.207,fz+.012],[fx,h+.231,fz+.047],[fx,h+.233,fz+.106],[fx,h+.220,fz+.143],[fx,h+.178,fz+.155]],[.013,.013,.013,.012,.012,.012,.011],steel,'metal',24);
+  tube([[fx+.012,h+.04,fz],[fx+.045,h+.055,fz],[fx+.065,h+.055,fz+.018]],[.008,.007,.006],steel,'metal',14);
+ }else if(f.type==='table'){
   const t=Math.min(.034,h*.08),legR=Math.min(.032,w*.055,d*.07);
   profile(w/2,d/2,w,d,[[h-t,.96,.94],[h-t*.72,1,1],[h-t*.20,1,1],[h,.987,.98]],c,'wood',40,.32);
   // Recessed aprons and genuinely tapered, outward-splayed turned legs.
