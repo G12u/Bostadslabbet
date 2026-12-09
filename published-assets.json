@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "glb-public-demo-wedge-v1",
+      "name": "Publicerad testmodell · grön kil",
+      "license": "Original testgeometri skapad för Bostadslabbet; får användas i appen.",
+      "glbBase64": "Z2xURgIAAADAAgAA/AEAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAifSwiYnVmZmVycyI6W3siYnl0ZUxlbmd0aCI6MTY4fV0sImJ1ZmZlclZpZXdzIjpbeyJidWZmZXIiOjAsImJ5dGVMZW5ndGgiOjk2fSx7ImJ1ZmZlciI6MCwiYnl0ZU9mZnNldCI6OTYsImJ5dGVMZW5ndGgiOjcyfV0sImFjY2Vzc29ycyI6W3siYnVmZmVyVmlldyI6MCwiY29tcG9uZW50VHlwZSI6NTEyNiwiY291bnQiOjgsInR5cGUiOiJWRUMzIn0seyJidWZmZXJWaWV3IjoxLCJjb21wb25lbnRUeXBlIjo1MTIzLCJjb3VudCI6MzYsInR5cGUiOiJTQ0FMQVIifV0sIm1hdGVyaWFscyI6W3sicGJyTWV0YWxsaWNSb3VnaG5lc3MiOnsiYmFzZUNvbG9yRmFjdG9yIjpbMC4wOCwwLjM4LDAuMjYsMV19fV0sIm1lc2hlcyI6W3sicHJpbWl0aXZlcyI6W3siYXR0cmlidXRlcyI6eyJQT1NJVElPTiI6MH0sImluZGljZXMiOjEsIm1hdGVyaWFsIjowfV19XSwibm9kZXMiOlt7Im1lc2giOjB9XSwic2NlbmVzIjpbeyJub2RlcyI6WzBdfV0sInNjZW5lIjowfSAgqAAAAEJJTgCamZm+AAAAAM3MTL6amZk+AAAAAM3MTL6amZk+AAAAAM3MTD6amZm+AAAAAM3MTD6amZm+ZmbmPs3MTL6amZk+ZmbmPs3MTL6amZk+AACAPs3MTD6amZm+AACAPs3MTD4AAAIAAQAAAAMAAgAEAAUABgAEAAYABwAAAAEABQAAAAUABAABAAIABgABAAYABQACAAMABwACAAcABgADAAAABAADAAQABwA="
+    }
+  ]
+}
