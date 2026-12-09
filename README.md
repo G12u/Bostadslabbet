@@ -1,4 +1,4 @@
-# Bostadslabbet v0.17
+# Bostadslabbet v0.17.1
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -148,3 +148,6 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 ## Ändringar i v0.17 – första interiörpasset
 - Ny separat publicerad modell Bodalsvägen 2A · v0.17 interiör, baserad på appens tidigare planritningstolkning för Hemnet 21774045. Annonsbeskrivningen bekräftar 39 m², vita köksfronter, integrerade vitvaror, parkett, ljusa väggar och helkaklat badrum med dusch. Bildgalleriet kunde inte nås; exakta material, vitvaruplacering, dörrsvingar och köksöverskåp är illustrativa. Inte uppmätt eller fotoverifierad. Befintliga lokala modeller och gamla feedposter bevaras. Ny modell använder stiliserad Embody (privat GLB måste kopplas lokalt), G8, BILLY och tomt 200×80-bord med rätt riktning. Ingen privat 3D-fil publicerad.
 - Detaljerade komponentmodeller för köksbänk, spishäll/ugn, kyl/frys, garderob/överskåp, WC, dusch och handfat. Fogar på badrumsgolv och modellerade kakelrader på märkta väggsidor, dörrkarmar, dörrblad och handtag. Duschens öppna ram är en förenkling utan glasrendering. Handfat/toalett/diskho har stiliserad ytgeometri, inte exakt urholkad porslin/ho. Fönsterbredd och gamla planmått bevarade; fönsterhöjd fortfarande antagen. Verklig utsikt och övriga hemdetaljer senare. Syntax, modell-/dörrvalidering och komponentgeometri testade; visuellt iPhone-test återstår.
+
+## v0.17.1 – fotokorrigering
+- Användarens annonsbilder (främst ej AI-märkta) som direkt referens för separat publicerad Bodalsvägen-modell. Varm, procedurvarierad ekparkett, träbänkar, släta köksfronter, inbyggd mikro, vitt stänkskydd, högskåp, mörk kommod, spegelliknande skåp utan faktisk reflektion, små mörka golvplattor, rektangulärt väggkakel, rundad duschram med transparent Three.js-glas, ljus hallklinker och elementskydd/fönsterbrädor. Egna möbler kvar; skrivbord/monitor/stol flyttade 12 cm från väggen. Dimensioner och exakta placeringar uppskattade. Inga annonsbilder, privata GLB eller marknadsföringsbilder publicerade. Ingen bekräftad tvättmaskin/diskmaskinplacering; inte tillagd. Omgivning fortfarande generell. Syntax, modellvalidering och komponentgeometri testade; visuellt mobiltest återstår. v0.18 hemdetaljer, v0.19 omgivning; ingen versionsändring utanför planen.
