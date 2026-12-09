@@ -635,6 +635,108 @@
           "angle": 3.141592653589793
         }
       }
+    },
+    {
+      "id": "window-studio-v0141",
+      "revision": 1,
+      "model": {
+        "schemaVersion": 2,
+        "id": "window-studio-v0141",
+        "name": "Utsiktsstudio v0.14.1 · exempel",
+        "width": 5,
+        "depth": 5,
+        "height": 2.6,
+        "notes": "Fiktiv 25 m² teststudio med två fria fönster, utan verklig adress. Byt miljö och höjd under Utsikt och omgivning.",
+        "walls": [
+          {
+            "x1": 0,
+            "z1": 0,
+            "x2": 5,
+            "z2": 0,
+            "exterior": true
+          },
+          {
+            "x1": 5,
+            "z1": 0,
+            "x2": 5,
+            "z2": 5,
+            "exterior": true
+          },
+          {
+            "x1": 5,
+            "z1": 5,
+            "x2": 0,
+            "z2": 5,
+            "exterior": true
+          },
+          {
+            "x1": 0,
+            "z1": 5,
+            "x2": 0,
+            "z2": 0,
+            "exterior": true
+          }
+        ],
+        "windows": [
+          {
+            "x1": 1,
+            "z1": 0,
+            "x2": 4,
+            "z2": 0
+          },
+          {
+            "x1": 5,
+            "z1": 1.2,
+            "x2": 5,
+            "z2": 3.3
+          }
+        ],
+        "furniture": [
+          {
+            "name": "Soffa",
+            "type": "sofa",
+            "x": 1.25,
+            "z": 4.35,
+            "w": 2,
+            "d": 0.85,
+            "h": 0.83,
+            "r": 180,
+            "color": "#a6b0a7"
+          },
+          {
+            "name": "Skrivbord 200 × 80",
+            "type": "product-desk-clean",
+            "x": 0.53,
+            "z": 2.65,
+            "w": 2,
+            "d": 0.8,
+            "h": 0.75,
+            "r": 90,
+            "color": "#eeede8"
+          },
+          {
+            "name": "Kontorsstol",
+            "type": "product-embody",
+            "x": 1.6,
+            "z": 2.65,
+            "w": 0.7493,
+            "d": 0.7366,
+            "h": 1.1049,
+            "r": 90,
+            "color": "#323638"
+          }
+        ],
+        "walkStart": {
+          "x": 2.7,
+          "z": 1.4,
+          "angle": 3.141592653589793
+        },
+        "environment": {
+          "preset": "urban",
+          "height": 3,
+          "orbit": false
+        }
+      }
     }
   ]
 }
