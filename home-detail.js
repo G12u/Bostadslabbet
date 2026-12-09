@@ -21,6 +21,21 @@ function homeDetail(f,emit,bound=null){
  }
  function profile(x,z,W,D,levels,col,mat='plain',n=28,e=.50,collide=true){loft(levels.map(([y,sx,sz,dx=0,dz=0,ripple=0])=>ring(x+dx,y,z+dz,W*sx/2,D*sz/2,n,e,ripple)),col,mat,true,true,collide);}
  function block(x,y,z,W,H,D,col,mat='plain',e=.30){if(W<=0||H<=0||D<=0)return;const b=Math.min(.012,H*.18,W*.09,D*.09);profile(x+W/2,z+D/2,W,D,[[y,.97,.97],[y+b,1,1],[y+H-b,1,1],[y+H,.97,.97]],col,mat,20,e);}
+ // A single counter surface with shared edges and fitted bowl cut-outs.
+ function counter(W,D,Y,t,holes,col,mat){
+  const quad=(x0,z0,x1,z1)=>{if(x1-x0<=1e-6||z1-z0<=1e-6)return;const p=[[x0,Y,z0],[x0,Y,z1],[x1,Y,z1],[x1,Y,z0]];face(p,col,mat);if(bound)bound([x0,Y-t,z0],[x1,Y,z1]);};
+  const ordered=[...holes].sort((a,b)=>a[0]-b[0]);let last=0;
+  for(const [x0,z0,x1,z1] of ordered){quad(last,0,x0,D);quad(x0,0,x1,z0);quad(x0,z1,x1,D);last=x1;
+   // Wood/porcelain bridges the tiny corner gaps beneath the metal/ceramic rim.
+   const cx=(x0+x1)/2,cz=(z0+z1)/2,rx=(x1-x0)/2,rz=(z1-z0)/2,N=36,inner=ring(cx,Y,cz,rx*.94,rz*.94,N,.40);
+   const outer=Array.from({length:N},(_,i)=>{const a=i*2*pi/N,u=Math.cos(a),v=Math.sin(a),s=Math.max(Math.abs(u),Math.abs(v));return [cx+rx*u/s,Y,cz+rz*v/s]});
+   for(let i=0;i<N;i++){const j=(i+1)%N;face([outer[i],inner[i],inner[j],outer[j]],col,mat);}
+  }quad(last,0,W,D);
+  const a=[[0,Y,0],[W,Y,0],[W,Y,D],[0,Y,D]],b=a.map(p=>[p[0],Y-t,p[2]]);
+  for(let i=0;i<4;i++){const j=(i+1)%4;face([b[i],a[i],a[j],b[j]],col,mat);}
+  // Bottom strips outside holes are not visible through the fitted bowls.
+  if(!bound){const underside=[[0,Y-t,0],[W,Y-t,0],[W,Y-t,D],[0,Y-t,D]];if(!holes.length)face(underside,col,mat);}
+ }
  function tube(path,radii,col,mat='plain',n=12,collide=true){
   const rings=path.map((p,i)=>{const dir=unit(sub(path[Math.min(path.length-1,i+1)],path[Math.max(0,i-1)])),ref=Math.abs(dir[1])>.9?[1,0,0]:[0,1,0],u=unit(cross(ref,dir)),v=unit(cross(dir,u)),r=radii[i];return Array.from({length:n},(_,j)=>{const a=2*pi*j/n;return p.map((x,k)=>{const v0=x+r*(u[k]*Math.cos(a)-v[k]*Math.sin(a));return k===1&&p[1]===0?0:v0;});});});
   if(bound){if(collide)for(let i=0;i<rings.length-1;i++)shapeBound(rings[i].concat(rings[i+1]));return;}loft(rings,col,mat,true,true);
@@ -41,10 +56,9 @@ function homeDetail(f,emit,bound=null){
   // Cut-out counter and two hollow stainless bowls (not black/grey discs on a solid top).
   const ct=Math.min(.036,h*.05),rimY=h+.003,depth=Math.min(.17,h*.21),center=w*.45,span=Math.min(.78,w*.59),left=center-span/2,right=center+span/2,z0=d*.15,z1=d*.82,split=left+span*.43,bar=.035,basinZ=(z0+z1)/2;
   block(0,0,0,w,h*.085,d*.87,'#d4d0c8');block(.003,h*.085,.003,w-.006,h*.64,d*.88,c);
-  block(0,h*.725,0,w,h*.22,d*.11,c);block(0,h*.725,d*.85,w,h*.22,d*.07,c);
+  block(0,h*.725,0,w,h*.22,d*.11,c);block(0,h*.725,d*.85,w,h*.22,d*.07,c);block(0,h*.085,0,.018,h-ct-h*.085,d*.924,c,'plain',.24);block(w-.018,h*.085,0,.018,h-ct-h*.085,d*.924,c,'plain',.24);
   // Four solid counter pieces leave an actual central opening; center web bridges bowls.
-  for(const [x,z,W,D] of [[0,0,left,d],[right,0,w-right,d],[left,0,span,z0],[left,z1,span,d-z1],[split-bar/2,z0,bar,z1-z0]])block(x,h-ct,z,W,ct,D,'#a16d43','wood',.24);
-  const bays=[[left,split-bar/2],[split+bar/2,right]];
+  const bays=[[left,split-bar/2],[split+bar/2,right]];counter(w,d,h,ct,bays.map(([a,b])=>[a,z0,b,z1]),'#a16d43','wood');
   for(const [a,b] of bays){const X=(a+b)/2,W=b-a,D=z1-z0,make=(y,s)=>ring(X,y,basinZ,W*s/2,D*s/2,36,.40);
    loft([make(h+.001,1.05),make(rimY,1.02),make(rimY,.92),make(h-.016,.90),make(h-depth+.025,.76),make(h-depth,.69)],steel,'metal',false);
    const p=make(h-depth,.69);for(let i=0;i<p.length;i++)face([[X,h-depth,basinZ],p[(i+1)%p.length],p[i]],'#a4adae','metal');
@@ -79,8 +93,8 @@ function homeDetail(f,emit,bound=null){
   block(.009,h-depth,.008,w-.018,depth*.72,d*.13,c,'wood',.25);
   for(let i=0;i<2;i++){const y=h*(.12+i*.345);block(.012,y,d*.923,w-.024,h*.335,d*.074,c,'wood',.25);
    tube([[w*.21,y+h*.26,d*.994],[w*.21,y+h*.26,d+.020],[w*.79,y+h*.26,d+.020],[w*.79,y+h*.26,d*.994]],[.007,.007,.007,.007],steel,'metal',14);}
-  for(const [x,z,W,D] of [[0,0,x0,d],[w-x0,0,x0,d],[x0,0,cutW,z0],[x0,z1,cutW,d-z1]])block(x,h-.065,z,W,.065,D,white,'ceramic',.23);
-  const make=(y,t)=>ring(X,y,Z,cutW*t/2,cutD*t/2,40,.49);
+  counter(w,d,h,.065,[[x0,z0,w-x0,z1]],white,'ceramic');
+  const make=(y,t)=>ring(X,y,Z,cutW*t/2,cutD*t/2,36,.40);
   loft([make(rim+.001,1.035),make(rim+.003,1),make(rim-.008,.91),make(rim-depth+.035,.72),make(rim-depth,.53)],white,'ceramic',false);
   const rr=make(rim-depth,.53);for(let i=0;i<rr.length;i++)face([[X,rim-depth,Z],rr[(i+1)%rr.length],rr[i]],white,'ceramic');
   lathe(X,Z,[[rim-depth+.001,.017],[rim-depth+.004,.019],[rim-depth+.007,.012]],steel,'metal',24);lathe(X,Z,[[rim-depth+.008,.008],[rim-depth+.010,.008]],dark,'darkglass',16);
