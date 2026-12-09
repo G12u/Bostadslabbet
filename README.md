@@ -1,4 +1,4 @@
-# Bostadslabbet v0.13.1
+# Bostadslabbet v0.13.2
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -117,3 +117,8 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 - Mobiltest av v0.13 bekräftar att Three.js renderar på iPhone 16 Plus. Användaren rapporterar bättre prestanda och visuellt resultat, men ryck vid små kameragester i båda motorerna. Skärminspelning visar oregelbundna bildväxlingar vid små svep, men saknar touchmarkörer/tidsstämplade inputhändelser; grundorsak ej säkerställd.
 - Orbit och gå-runt använder nu direkta Touch Events på touch-enheter med icke-passiva lyssnare och preventDefault från touchstart. Pointer Events för touch ignoreras i dessa två lägen för att undvika dubbelrörelse; mus, penna och planvyn behåller Pointer Events. Slutposition vid touchend tas med om den avviker mer än 0,5 CSS-pixel. Ingen ändring av känslighet, invertering eller kameraformler. Rendering fortsatt samlad med requestAnimationFrame.
 - 15 simulerade inputtester godkända: små deltan, slutdelta, dubbla event, pinch/pan, övergång till ett finger, cancel, gå-runt, invertering, mus och plan. Faktisk iOS-touchrespons behöver verifieras. Cache v0131. Inga ändringar av grafikmotorer, bostadsdata eller tillgångar.
+
+## Ändringar i v0.13.2
+- Mobiltest visar kvarvarande ryck vid små svep även efter v0.13.1 (Three.js CPU omkring 1 ms). Grundorsak ännu okänd. Första mottagna, icke-noll rörelsen i ett en-fingersvep ritas direkt i aktiv Three.js om ingen bild redan är köad; övriga rörelser samlas fortsatt med requestAnimationFrame. Valbart i grafikinställningar. Touch-action även på scenbehållaren. Ingen interpolering eller ändring av kamerans riktning/känslighet.
+- Grafikinställningar > Kamerarespons · felsökning: valbar touchdiagnostik, jämförelse mellan Touch Events och Pointer Events och av/på direkt första bild. Visar mottagna rörelser, första delta, kontakt till första rörelse (inkluderar eventuell avsiktlig paus), första rörelse till renderstart, längsta intervall, avbruten gest/registrering först vid släpp. Röd punkt uppdateras från mottagen position med vertikal offset så den syns ovanför fingret. Inte en mätning av faktisk touchsensor- eller GPU/skärmlatens. Ingen data lämnar enheten. Diagnostik av som standard.
+- 10 simulerade tester godkända (direkt första bild, kötid, små deltan, touchend, alternativ input, cancel). iPhone-test krävs för att bedöma effekten och isolera orsaken. Cache v0132; inga ändringar i bostadsdata, modellbibliotek eller grafikmotorer.
