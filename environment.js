@@ -4,7 +4,7 @@ export function environmentLayout(width,depth,settings){
  const sides=[{x:width/2,z:0,nx:0,nz:-1,span:width},{x:width,z:depth/2,nx:1,nz:0,span:depth},{x:width/2,z:depth,nx:0,nz:1,span:width},{x:0,z:depth/2,nx:-1,nz:0,span:depth}];
  const groups=sides.map((s,side)=>{
   const items=[],horizontal=s.nz!==0;
-  function add(shape,a,b,y,w,h,d,color){const x=s.x+(horizontal?a:s.nx*b),z=s.z+(horizontal?s.nz*b:a);items.push({shape,x,y:ground+y,z,w:horizontal?w:d,h,d:horizontal?d:w,color});}
+  function add(shape,a,b,y,w,h,d,color){const x=s.x+(horizontal?a:s.nx*b),z=s.z+(horizontal?s.nz*b:a);items.push({shape,x,y:ground+y+(shape==='box'&&Math.abs(y)<.1?side*.0006:0),z,w:horizontal?w:d,h,d:horizontal?d:w,color});}
   const tree=(a,b,h)=>{add('trunk',a,b,h*.26,.27,h*.52,.27,'#88765c');add('crown',a,b,h*.69,h*.57,h*.67,h*.57,['#68885c','#78965e','#547a59'][(Math.round(a+100)+side)%3]);add('crown',a+h*.12,b-.3,h*.75,h*.37,h*.43,h*.37,'#86a36b');};
   function building(a,b,w,h,d,color){add('box',a,b+d/2,h/2,w,h,d,color);add('box',a,b+d/2,h+.13,w+.28,.26,d+.28,'#6e7775');
    const cols=Math.max(1,Math.floor(w/2.5)),floors=Math.min(12,Math.floor(h/2.8));
