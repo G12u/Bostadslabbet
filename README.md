@@ -1,4 +1,4 @@
-# Bostadslabbet v0.14
+# Bostadslabbet v0.14.1
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -128,3 +128,7 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 - Optional environment-metadata per bostad (preset, height, orbit), valideras och sparas med befintligt schema v2. Äldre modeller har standardvärden utan automatisk omskrivning. Bostadens mått, kollision, möbelgeometri, kamerastyrning och privata externa modeller oförändrade. Planvy påverkas inte.
 - Fönsteröppningar följer exakt projicerade fönsterintervall på väggen, inklusive överlappande och omvända segment. Karmar och poster i 3D; illustrativ höjd .85–2.1 m (begränsad av vägghöjd) tills individuell fönsterhöjd införs. I Three.js med aktiv miljö är yttre fönster öppna för sikten, utan fysisk glasmodell. I äldre motorer och avstängd miljö visas blåtonade rutor. Inget fysiskt ljusblockerande glas eller beräkning av omgivningens skuggning av bostaden.
 - environment.js använder återanvändbara instansierade GPU-meshar och byggs om endast vid dimensioner/miljö/höjd. Separat från bostadens geometri och kollisionskontroll. Cache v014; alla tillgångar lokalt distribuerade. 12 miljögeometritester, 9 fönster-/metadata-tester, 7 fönsterrenderingstester, 14 simulerade apptester och 7 simulerade scengruppstester godkända (49 totalt). Verklig WebGL, visuell iPhone-testning och prestanda inte verifierade. Touchproblemet vid små svep parkerat, ej löst; diagnostiken bevarad. Nästa v0.15 gränssnitt/bostadshantering, v0.16 backup/stabilitet.
+
+## Ändringar i v0.14.1
+- Mobiltest v0.14 visar fungerande utsikt och cirka 56–60 rapporterade renderanrop/s på iPhone 16 Plus. Stadsgatan hade överlappande markplattor från olika sidor. Alla markband är nu sammanhängande rektangulära ringar med entydigt ägarskap i hörnen; samma princip för park och gård. Mark och vägmarkeringar visas kontinuerligt även i 3D-översikt, medan bortre sidornas träd/hus fortfarande väljs efter kameravinkel. Grundmark synlig när miljön är aktiverad. Ingen ändring av walk-kollision eller kamera.
+- Ny fristående fiktiv publicerad Utsiktsstudio med två fria fönster och startkamera mot det stora fönstret; befintliga feedposter oförändrade. 15 geometritester för 3 storlekar, 4 placeringskontroller samt modellvalidering godkända. Visuellt mobiltest och Pages-publicering återstår. Cache v0141.
