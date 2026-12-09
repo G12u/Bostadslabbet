@@ -595,7 +595,7 @@ function validStoredAsset(a){return a&&validAssetId(a.id)&&typeof a.name==='stri
 function renderGLBList(preferred){const el=$('glbList'),prev=preferred||el.value;el.replaceChildren(opt('','Välj importerad modell'));for(const [id,a] of externalAssets)el.append(opt(id,a.name));if(externalAssets.has(prev))el.value=prev;refreshGLBButtons();}
 function refreshGLBButtons(){const a=externalAssets.get($('glbList').value),f=model.furniture[selected];$('toolsSelection').textContent='Vald möbel i bostaden: '+(f?.name||'Ingen');$('glbAdd').disabled=glbBusy||!a||![a.w,a.d,a.h].every(x=>x>=.05&&x<=10);$('glbAttach').disabled=glbBusy||!a||!f||!!f.fixed;$('glbDetach').disabled=glbBusy||!f?.assetId||!!f.fixed;$('glbRemove').disabled=glbBusy||!a;$('glbImport').disabled=glbBusy;$('glbDemo').disabled=glbBusy;$('glbSync').disabled=glbBusy;$('glbInfo').textContent=a?Math.round(a.w*1000)/10+' × '+Math.round(a.d*1000)/10+' × '+Math.round(a.h*1000)/10+' cm · '+a.triangles+' trianglar'+(a.textures?' · texturer/avancerade material ignoreras':'')+(a.license?' · Licens: '+a.license:''):'Ingen modell vald.';}
 function glbMessage(t){$('glbMsg').textContent=t;}
-async function loadGLBAssets(){try{const all=await assetDB('readonly',s=>s.getAll());let total=0;for(const a of all){if(validStoredAsset(a)&&total+a.triangles<=GLB_MAX_TOTAL&&externalAssets.size<20){externalAssets.set(a.id,a);total+=a.triangles;}}}catch(e){glbMessage('Lokala GLB-filer kunde inte läsas. Reservmodeller används. '+e.message);}finally{glbBusy=false;renderGLBList();refresh();}}
+async function loadGLBAssets(){try{const all=await assetDB('readonly',s=>s.getAll());let total=0;for(const a of all){if(validStoredAsset(a)&&total+a.triangles<=GLB_MAX_TOTAL&&externalAssets.size<20){externalAssets.set(a.id,a);total+=a.triangles;}}}catch(e){glbMessage('Lokala GLB-filer kunde inte läsas. Reservmodeller används. '+e.message);$('backupStatus').textContent='3D-lagringen kunde inte läsas. Försök igen via säkerhetskopiering.';}finally{glbBusy=false;renderGLBList();refresh();}}
 async function localAssetId(buf){if(globalThis.crypto?.subtle){const h=await crypto.subtle.digest('SHA-256',buf);return 'glb-'+Array.from(new Uint8Array(h),v=>v.toString(16).padStart(2,'0')).join('');}return 'glb-'+newTemplateId();}
 async function persistGLB(buf,name,id,license=null){if(externalAssets.has(id))return externalAssets.get(id);const parsed=parseGLB(buf);if(externalAssets.size>=20||[...externalAssets.values()].reduce((n,a)=>n+a.triangles,0)+parsed.triangles>GLB_MAX_TOTAL)throw Error('Modellbiblioteket är fullt. Max 20 modeller och 200 000 trianglar totalt.');const a={...parsed,id,name:(name||'Extern modell').slice(0,100),...(license?{license}:{})};await assetDB('readwrite',s=>s.add(a));externalAssets.set(a.id,a);return a;}
 async function importGLB(buf,name){if(glbBusy||backupBusy)return false;glbBusy=true;refreshGLBButtons();try{const a=await persistGLB(buf,name,await localAssetId(buf));renderGLBList(a.id);glbMessage('Importerad: '+a.name+(a.textures?' (texturer/avancerade material visas inte).':'.'));refresh();return true;}catch(e){glbMessage('Import misslyckades: '+e.message);return false;}finally{glbBusy=false;refreshGLBButtons();}}
@@ -715,9 +715,12 @@ function backupMerge(incoming,existingHomes,existingTemplates,existingAssets){
  const homes=Object.assign(Object.create(null),existingHomes),templates=existingTemplates.slice(),assets=existingAssets.slice(),newAssets=[],homeMap=new Map();let addedHomes=0,addedTemplates=0;
  function withoutId(o){const v=clone(o);delete v.id;return v;}
  function mergeItem(item,items,getId,prefix){
-  const id=getId(item),same=items.find(v=>backupEqual(withoutId(v),withoutId(item)));if(same)return {id:getId(same),item:same,added:false};
-  let copy=clone(item);if(items.some(v=>getId(v)===id)){let i=1;do{copy.id=prefix+i++;}while(items.some(v=>getId(v)===copy.id));}
-  return {id:getId(copy),item:copy,added:true};
+  const id=getId(item),old=items.find(v=>getId(v)===id);if(!old)return {id,item:clone(item),added:true};
+  if(backupEqual(withoutId(old),withoutId(item)))return {id,item:old,added:false};
+  // Keep intentionally separate named/unnamed alternatives; deduplicate only an ID conflict's own copies.
+  let hash=2166136261;for(let i=0;i<id.length;i++)hash=Math.imul(hash^id.charCodeAt(i),16777619)>>>0;
+  let copy=clone(item),i=1;
+  for(;;){copy.id=prefix+hash.toString(36)+'-'+i++;const candidate=items.find(v=>getId(v)===copy.id);if(!candidate)return {id:copy.id,item:copy,added:true};if(backupEqual(withoutId(candidate),withoutId(copy)))return {id:copy.id,item:candidate,added:false};}
  }
  for(const a of incoming.assets){const old=assets.find(x=>x.id===a.id);if(old){backupCheck(backupAssetEqual(old,a),'Olika 3D-modeller har samma ID: '+a.name+'. Ingen återställning utförd.');}else{assets.push(a);newAssets.push(a);}}
  backupCheck(assets.length<=20&&assets.reduce((n,a)=>n+a.triangles,0)<=GLB_MAX_TOTAL,'För lite utrymme i 3D-biblioteket (20 modeller / 200 000 trianglar).');
@@ -747,7 +750,7 @@ function backupWrites(plan,incoming,restorePrefs){
 async function backupCommit(plan,writes){
  const db=await glbDB(),previous=new Map([...writes.keys()].map(k=>[k,localStorage.getItem(k)]));
  return new Promise((resolve,reject)=>{let staged=false,reason=null;const tx=db.transaction('meshes','readwrite'),store=tx.objectStore('meshes');
- function rollback(){if(!staged)return true;let ok=true;for(const [k,v] of previous){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){ok=false;}}return ok;}
+ function rollback(){if(!staged)return true;let ok=true;for(const [k,v] of previous)if(v===null)try{localStorage.removeItem(k);}catch(e){ok=false;}for(const [k,v] of previous)if(v!==null)try{localStorage.setItem(k,v);}catch(e){ok=false;}return ok;}
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(Error((reason?.message||tx.error?.message||'Lagring misslyckades.')+(rollback()?' Tidigare data återställdes.':' Kunde inte återställa alla lagringsvärden. Behåll säkerhetskopian och starta om appen.')));
  tx.onerror=()=>{};try{for(const a of plan.newAssets)store.add(a);staged=true;for(const [k,v] of writes)localStorage.setItem(k,v);}catch(e){reason=e;try{tx.abort();}catch(err){const ok=rollback();reject(Error(e.message+(ok?'':' Återställning av lagring misslyckades.')));}}
  });
@@ -757,7 +760,7 @@ async function backupRestoreFile(){if(!backupPending)return;try{backupReady();}c
  await backupCommit(plan,writes);
  library=plan.homes;personal=plan.templates;externalAssets.clear();for(const a of plan.assets)externalAssets.set(a.id,a);
  if(prefs){const p=incoming.settings;camera=p.camera;showCamera();uiLevel=p.ui;applyUILevel();engineChoice=p.engine;preferCanvas=p.engine==='canvas';$('engineChoice').value=engineChoice;lightChoice=p.light;$('lightDirection').value=lightChoice;perfEnabled=p.perf;$('perfToggle').checked=p.perf;$('perfStatus').hidden=!p.perf;$('autoSync').checked=p.autoSync;}
- fillTemplate(null);renderTemplates();renderCatalog();renderGLBList();const current=writes.get(BACKUP_CURRENT);if(current&&has(current))setModel(clone(library[current]),false);else refresh();initThree();backupClear();
+ fillTemplate(null);renderCatalog();renderGLBList();const current=writes.get(BACKUP_CURRENT);if(current&&has(current))setModel(clone(library[current]),false);else refresh();initThree();backupClear();
  backupStatus('Återställt: '+plan.addedHomes+' nya bostäder, '+plan.addedTemplates+' nya mallar, '+plan.newAssets.length+' nya 3D-modeller. Befintliga poster är kvar.'+(plan.missing?' '+plan.missing+' saknade 3D-referenser.':''));
  }catch(e){backupStatus('Återställningen kunde inte slutföras: '+e.message,true);}finally{backupLock(false);}}
 async function backupStorageInfo(request=false){try{const st=navigator.storage;if(!st){$('backupStorage').textContent='Webbläsaren kan inte rapportera lagringsskydd. Spara en kopia i Filer.';return;}if(request&&st.persist)await st.persist();const persisted=st.persisted?await st.persisted():false,estimate=st.estimate?await st.estimate():null;$('backupStorage').textContent=(persisted?'Beständig lagring beviljad.':'Beständig lagring är inte bekräftad. Använd säkerhetskopior.')+(Number.isFinite(estimate?.usage)?' Webbplatsens lagring: '+(estimate.usage/1048576).toFixed(1)+' MB.':'');}catch(e){$('backupStorage').textContent='Lagringsskydd kunde inte kontrolleras. Spara en kopia i Filer.';}}
