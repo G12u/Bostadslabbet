@@ -2,7 +2,7 @@
    Coordinates are metres, local +z is the front. Geometry, not photo billboards.
    Shapes are lofted, swept or draped; low-cost collision bounds are separate. */
 function homeDetailSupported(f){
- return (f.type==='sink'&&f.finish==='bodal-kitchen'&&f.w>=1&&f.d>=.45&&f.h>=.60)||(f.type==='shower'&&f.finish==='bodal-bath')||['wc','basin','table','bed','sofa','rug','curtain','pendant','plant','vase','outlet','washer','dishwasher','keyboard','mouse','coat-rack','ceiling-light','book-stack'].includes(f.type)||
+ return (f.type==='sink'&&f.finish==='bodal-kitchen'&&f.w>=1&&f.d>=.45&&f.h>=.60)||(f.type==='shower'&&f.finish==='bodal-bath')||(f.type==='wardrobe'&&f.finish==='bodal-wardrobe')||['wc','basin','table','bed','sofa','rug','curtain','pendant','plant','vase','outlet','washer','dishwasher','keyboard','mouse','coat-rack','ceiling-light','book-stack'].includes(f.type)||
  (f.type==='chair'&&!/kontor|skrivbord/i.test(f.name)&&!(f.w>=.54&&f.d>=.54&&f.h>=.95));
 }
 function homeDetail(f,emit,bound=null){
@@ -56,6 +56,14 @@ function homeDetail(f,emit,bound=null){
   lathe(fx,fz,[[h,.025],[h+.008,.026],[h+.020,.019]],steel,'metal',28);
   tube([[fx,h+.016,fz],[fx,h+.16,fz],[fx,h+.207,fz+.012],[fx,h+.231,fz+.047],[fx,h+.233,fz+.106],[fx,h+.220,fz+.143],[fx,h+.178,fz+.155]],[.013,.013,.013,.012,.012,.012,.011],steel,'metal',24);
   tube([[fx+.012,h+.04,fz],[fx+.045,h+.055,fz],[fx+.065,h+.055,fz+.018]],[.008,.007,.006],steel,'metal',14);
+ }else if(f.type==='wardrobe'){
+  const skin=Math.min(.026,d*.07,w*.025),n=Math.max(2,Math.round(w/.85));
+  block(0,0,0,w,h,d*.90,c,'plain',.22);
+  for(let i=0;i<n;i++){const W=w/n-.005,X=i*w/n+.0025,Z=d*.905+(i%2)*skin*.50;
+   block(X,h*.017,Z,W,h*.970,skin,c,'plain',.20);
+   const cx=X+W*(i%2?.13:.87),y=h*.49; tube([[cx,y-.085,Z+skin-.002],[cx,y-.085,Z+skin+.016],[cx,y+.085,Z+skin+.016],[cx,y+.085,Z+skin-.002]],[.006,.006,.006,.006],steel,'metal',16);
+  }
+  block(.002,.003,d*.91,w-.004,h*.012,.025,'#bfc1ba','metal',.20);
  }else if(f.type==='wc'){
   const bowlY=h*.50,closed=f.finish==='bodal-bath',cx=w/2,cz=d*.61;
   // Glazed porcelain pedestal tapers out into an oval bowl.
@@ -195,7 +203,10 @@ function homeDetail(f,emit,bound=null){
  }else if(f.type==='ceiling-light'){
   lathe(w/2,d/2,[[0,Math.min(w,d)*.37],[h*.20,Math.min(w,d)*.48],[h*.75,Math.min(w,d)*.49],[h,Math.min(w,d)*.43]],c,'ceramic',40);
  }else if(f.type==='book-stack'){
-  for(let i=0;i<3;i++){const W=w*(1-i*.11),D=d*(1-i*.10),Y=h/3;block((w-W)/2,i*Y, (d-D)/2,W,Y*.96,D,['#a5a998','#d4c2aa','#788b90'][i]);block((w-W)/2+.006,i*Y+.004,(d-D)/2+.004,W-.012,Y*.73,D-.008,'#e6e1d6');}
+  for(let i=0;i<3;i++){const W=w*(1-i*.11),D=d*(1-i*.10),Y=h/3,X=(w-W)/2,Z=(d-D)/2,col=['#a5a998','#d4c2aa','#788b90'][i],t=Math.min(.003,Y*.12);
+   block(X,i*Y,Z,W,t,D,col);block(X,i*Y+Y*.94-t,Z,W,t,D,col);block(X+.002,i*Y+t,Z+.004,W-.006,Y*.94-2*t,D-.009,'#e6e1d6');block(X,i*Y+t,Z,.007,Y*.94-2*t,D,col);
+   if(!bound)for(let j=1;j<5;j++)face([[X+.009,i*Y+t+j*(Y*.94-2*t)/5,Z+D-.0048],[X+W-.007,i*Y+t+j*(Y*.94-2*t)/5,Z+D-.0048],[X+W-.007,i*Y+t+j*(Y*.94-2*t)/5+.0004,Z+D-.0048],[X+.009,i*Y+t+j*(Y*.94-2*t)/5+.0004,Z+D-.0048]],'#c4c0b5');
+  }
  }
  return true;
 }
