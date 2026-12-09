@@ -47,3 +47,5 @@
 - v0.13.2: v0.13.1 löste inte små svep enligt användaren. Mät mottagna touchhändelser och kötid innan fler ändringar. Valbar jämförelse av Touch/Pointer Events och direkt första Three.js-bild. Diagnostik är lokal och av som standard. Påstå inte att touchlatens är löst utan fysisk testning.
 
 - v0.14: Utsikt är illustrativ (green/courtyard/urban/off), inte adressbaserad eller verklig. Optional model.environment {preset,height,orbit} med höjd 0–30 m. Gå runt visar miljö som standard, 3D-översikt opt-in och bortre sidor. Three.js använder environment.js, separata instansierade meshgrupper, ingen påverkan på kollision eller bostadsmått. Fönster följer väggens intervall; antagen höjd .85–2.1 m, karmar, öppna yttre rutor i aktiv Three-miljö. Reservmotorer behåller blå rutor. Bevara kamera och touchdiagnostik, små svep är parkerat problem. v0.15 bostadshantering, v0.16 backup/stabilitet.
+
+- v0.14.1: markband i omgivningen får inte överlappa mellan sidorna. Mark/markeringar separata från sidornas objekt så att gatan inte försvinner vid kamerabyte. Publicerad Utsiktsstudio är separat fiktiv testmodell med fria fönster. Bevara tidigare feedposter och lokala modeller.
