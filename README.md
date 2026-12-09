@@ -1,4 +1,4 @@
-# Bostadslabbet v0.14.1
+# Bostadslabbet v0.15
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -132,3 +132,9 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 ## Ändringar i v0.14.1
 - Mobiltest v0.14 visar fungerande utsikt och cirka 56–60 rapporterade renderanrop/s på iPhone 16 Plus. Stadsgatan hade överlappande markplattor från olika sidor. Alla markband är nu sammanhängande rektangulära ringar med entydigt ägarskap i hörnen; samma princip för park och gård. Mark och vägmarkeringar visas kontinuerligt även i 3D-översikt, medan bortre sidornas träd/hus fortfarande väljs efter kameravinkel. Grundmark synlig när miljön är aktiverad. Ingen ändring av walk-kollision eller kamera.
 - Ny fristående fiktiv publicerad Utsiktsstudio med två fria fönster och startkamera mot det stora fönstret; befintliga feedposter oförändrade. 15 geometritester för 3 storlekar, 4 placeringskontroller samt modellvalidering godkända. Visuellt mobiltest och Pages-publicering återstår. Cache v0141.
+
+## Ändringar i v0.15
+- Två gränssnittsnivåer, Enkelt (standard) och Avancerat, växlas i sidhuvudet. Val sparas i bostadslabbet-ui-v1. Samma bostäder, geometri och inställningar i båda lägen. Enkelt döljer avancerade kontroller, inte ändrar användarens sparade kamera-, grafik- eller ljusval. Prestanda- och touchdiagnostik döljs i enkelt läge och återkommer i avancerat om aktiverade.
+- Enkelt: bostadsväljare, 3D/plan/gå runt, zoom, panorering, fokus och centrering, mätning, import och publicerad synk, bostadsnamn/kopia/borttagning, möblering med mått och färg samt utsikt/höjd. Möbeleditorn är utfällbar och öppnas vid klick på flyttbar möbel. Befintliga personliga mallar är tillgängliga i möbelväljaren.
+- Avancerat: 3D-verktygsflik, manuella rotations-/vinkelknappar, finflytt, exakta koordinater och höjdplacering, dörrredigering, personligt mallbibliotek, JSON och synkinställningar. Kamera, grafik, ljus och felsökning samlas längst ned under Tekniska inställningar. Vid byte till enkelt från 3D-verktyg visas bostadsvyn; pågående ofullständig dörrmarkering avslutas.
+- Bostadsbiblioteket visar antal sparade bostäder. Namnbyte behåller ID och placering, validerar längd, hanterar avbrott och återställer vid lagringsfel. Lagringsvarning syns även i enkelt läge. Inga ändrade lagringsformat eller feedposter. 20 simulerade integrationstester samt syntax- och ID-kontroll godkända. Verklig visuell mobiltestning och Pages-publicering återstår. Cache v015. Nästa v0.16 backup och stabilitet.
