@@ -27,11 +27,16 @@ function homeDetail(f,emit,bound=null){
  }
  function lathe(x,z,rows,col,mat='plain',n=32,caps=true){loft(rows.map(([y,r])=>ring(x,y,z,Math.max(r,.0005),Math.max(r,.0005),n)),col,mat,caps);}
  function cushion(x,z,W,D,y,H,col,e=.55){profile(x,z,W,D,[[y,.83,.80],[y+H*.11,.96,.96],[y+H*.42,1,1,0,0,.012],[y+H*.74,.97,.96,0,0,.01],[y+H*.92,.80,.79],[y+H,.32,.34]],col,'fabric',32,e);}
- function drape(x0,z0,W,D,y,drop,col,seed){
-  const nx=24,nz=20,pts=[];for(let j=0;j<=nz;j++){let v=j/nz;const row=[];for(let i=0;i<=nx;i++){const u=i/nx,edge=Math.pow(Math.abs(2*u-1),9),end=Math.pow(v,12),wave=Math.sin(u*6*pi+v*1.6+seed),fine=Math.sin(u*13*pi-v*5+seed);row.push([x0+u*W,y+(.008+.015*edge)*wave+.004*fine-.045*edge-drop*Math.max(edge,end),z0+v*D+.005*edge*Math.sin(v*5*pi+seed)]);}pts.push(row);}
-  if(bound){shapeBound(pts.flat().map(p=>[p[0],Math.max(0,p[1]),p[2]]));return;}
-  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=pts[j][i],b=pts[j+1][i],c=pts[j+1][i+1],d=pts[j][i+1];face([a,b,c,d],col,'fabric-sheet');}
+ // A closed cloth shell: smoothly shaded crown, thick fabric edge and underside.
+ function cloth(x0,z0,W,D,yAt,col,thick){
+  const nx=32,nz=26,grid=[];for(let j=0;j<=nz;j++){let v=j/nz;const row=[];for(let i=0;i<=nx;i++){const u=i/nx;row.push([x0+u*W,yAt(u,v),z0+v*D]);}grid.push(row);}
+  const down=p=>[p[0],Math.max(0,p[1]-thick),p[2]];
+  if(bound){shapeBound(grid.flat().flatMap(p=>[p,down(p)]));return;}
+  const n=(j,i)=>unit(cross(sub(grid[Math.min(nz,j+1)][i],grid[Math.max(0,j-1)][i]),sub(grid[j][Math.min(nx,i+1)],grid[j][Math.max(0,i-1)])));
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=grid[j][i],b=grid[j+1][i],c=grid[j+1][i+1],d=grid[j][i+1];face([a,b,c,d],col,'fabric',[n(j,i),n(j+1,i),n(j+1,i+1),n(j,i+1)]);face([down(d),down(c),down(b),down(a)],col,'fabric');}
+  const edge=[...grid[0],...grid.slice(1).map(r=>r[nx]),...grid[nz].slice(0,nx).reverse(),...grid.slice(1,nz).reverse().map(r=>r[0])];for(let i=0;i<edge.length;i++){const a=edge[i],b=edge[(i+1)%edge.length];face([a,down(a),down(b),b],col,'fabric');}
  }
+
  if(f.type==='table'){
   const t=Math.min(.034,h*.08),legR=Math.min(.032,w*.055,d*.07);
   profile(w/2,d/2,w,d,[[h-t,.96,.94],[h-t*.72,1,1],[h-t*.20,1,1],[h,.987,.98]],c,'wood',40,.32);
@@ -45,14 +50,14 @@ function homeDetail(f,emit,bound=null){
   // Steam-bent rear uprights and front legs: a real continuous path.
   for(const i of [-1,1]){const x=w/2+i*w*.33;
    tube([[w/2+i*w*.39,0,d*.84],[x,sh*.42,d*.79],[x,sh-seatH*.58,d*.75]],[r*.67,r*.82,r],wood,'wood',14);
-   tube([[w/2+i*w*.41,0,d*.08],[x,sh*.52,d*.19],[x,sh,d*.23],[w/2+i*w*.36,h*.77,d*.16],[w/2+i*w*.37,h*.94,d*.10]],[r*.66,r*.87,r,r*.87,r*.70],wood,'wood',16);
+   tube([[w/2+i*w*.41,0,d*.08],[x,sh*.52,d*.19],[x,sh,d*.23],[w/2+i*w*.33,h*.75,d*.16],[w/2+i*w*.33,h*.865,d*.135]],[r*.66,r*.87,r,r*.87,r*.70],wood,'wood',16);
    tube([[x,sh*.72,d*.24],[x,sh*.72,d*.76]],[r*.60,r*.60],darkWood,'wood',10);
   }
   profile(w/2,d*.53,w*.89,d*.78,[[sh-seatH*.82,.93,.91],[sh-seatH*.55,1,1],[sh-seatH*.24,1,1]],wood,'wood',32,.45);
   cushion(w/2,d*.54,w*.89,d*.77,sh-seatH*.31,seatH*.65,c,.48);
   // Sculpted curved back with a thicker centre and softened edges.
-  const levels=[[h*.72,.73,.75,d*.027],[h*.745,.94,.94,d*.017],[h*.81,1,1,0],[h*.92,.98,1,-d*.025],[h*.98,.82,.86,-d*.035],[h,.46,.54,-d*.035]];
-  loft(levels.map(([Y,S,T,Z])=>ring(w/2,Y,d*.12+Z,w*.455*S,d*.093*T,40,.49).map(p=>[p[0],p[1],p[2]+d*.105*Math.pow((p[0]-w/2)/(w*.5),2)])),c,'fabric',true,true);
+  const levels=[[h*.70,.60,.63,d*.025],[h*.735,.88,.92,d*.018],[h*.80,1,1,0],[h*.89,.995,1,-d*.020],[h*.955,.91,.94,-d*.032],[h*.989,.67,.67,-d*.034],[h,.27,.32,-d*.034]];
+  loft(levels.map(([Y,S,T,Z])=>ring(w/2,Y,d*.12+Z,w*.455*S,d*.102*T,40,.64).map(p=>[p[0],p[1],p[2]+d*.105*Math.pow((p[0]-w/2)/(w*.5),2)])),c,'fabric',true,true);
  }else if(f.type==='bed'){
   const frame=h*.31,foot=Math.min(.13,h*.23),matY=frame+.035,matt=h-matY,headH=h+Math.min(.43,h*.77);
   for(const x of [w*.10,w*.90])for(const z of [d*.075,d*.925])tube([[x,0,z],[x,foot+.02,z]],[Math.min(.022,w*.05,d*.04),Math.min(.028,w*.065,d*.05)],darkWood,'wood',14);
@@ -62,18 +67,19 @@ function homeDetail(f,emit,bound=null){
   // Pillows vary slightly, with a second layer and a softly crowned duvet.
   const count=w>=1.15?2:1,pw=w*.83/count;
   for(let i=0;i<count;i++){const x=w*.5+(i-(count-1)/2)*pw; cushion(x,d*.145,pw*.96,d*.225,h-.007,.125,white,.49);cushion(x,d*.235,pw*.80,d*.15,h+.039,.095,i%2?'#b8b2a1':'#d2c8b7',.60);}
-  const width=w*.995,length=d*.70;
-  drape((w-width)/2,d*.29,width,length,h+.055,Math.min(.18,h*.29),c,.7);
-  // Narrow throw, a separate cloth surface over the duvet with deeper folds at ends.
-  drape(w*.015,d*.70,w*.97,d*.22,h+.078,Math.min(.15,h*.23),'#a29f95',2.4);
+  const width=w*.998,length=d*.69,clothStart=d*.30,clothX=(w-width)/2;
+  const quiltY=(u,v)=>{const side=Math.pow(Math.abs(2*u-1),12),end=Math.pow(v,16);return h+.045+.010*Math.sin(u*7*pi+v*2)+.005*Math.sin(u*14*pi-v*5)-Math.min(.18,h*.27)*Math.max(side,end);};
+  cloth(clothX,clothStart,width,length,quiltY,c,Math.min(.044,h*.09));
+  // Throw follows the duvet surface exactly; small additional fabric folds only.
+  const a=.62,b=.91;cloth(clothX+.006,clothStart+length*a,width-.012,length*(b-a),(u,v)=>quiltY((.006+u*(width-.012))/width,a+(b-a)*v)+.010+.0025*Math.sin(u*18*pi+v*1.3),'#a39d92',.008);
  }else if(f.type==='sofa'){
   const foot=h*.10,base=h*.32,seat=h*.18,arm=w*.095,back=d*.25,n=w>2.05?3:2,cw=(w-2*arm)/n;
   for(const x of [w*.08,w*.92])for(const z of [d*.10,d*.90])tube([[x,0,z],[x,foot+.025,z]],[.018,.027],darkWood,'wood',12);
   profile(w/2,d/2,w,d,[[foot,.94,.94],[foot+.04,1,1],[base-.02,1,1],[base,.94,.95]],c,'fabric',32,.38);
   profile(w/2,back*.48,w,d*.24,[[base,.95,.92],[h*.65,1,1],[h*.91,1,.95],[h,.91,.80]],c,'fabric',32,.40);
-  for(const x of [arm/2,w-arm/2])profile(x,d*.57,arm,d*.84,[[base-.03,.96,.95],[base+.035,1,1],[h*.68,1,1],[h*.74,.86,.92]],c,'fabric',24,.45);
-  for(let i=0;i<n;i++){const x=arm+(i+.5)*cw;cushion(x,d*.61,cw*.974,d*.71,base-.009,seat,c,.37);profile(x,d*.21,cw*.97,d*.26,[[base+seat*.60,.78,.85,0,d*.035],[base+seat,.98,1,0,d*.035],[h*.86,1,1],[h*.97,.75,.80,0,-d*.025]],i%2?c:'#c9c4b8','fabric',30,.50);}
-  cushion(arm+cw*.30,d*.37,cw*.42,d*.28,base+seat-.006,h*.20,'#a4aa91',.65);
+  for(const x of [arm/2,w-arm/2])profile(x,d*.57,arm,d*.84,[[base-.03,.91,.92],[base+.035,1,1],[h*.59,1,1],[h*.68,.98,.98],[h*.73,.82,.91],[h*.76,.49,.65]],c,'fabric',32,.56);
+  for(let i=0;i<n;i++){const x=arm+(i+.5)*cw;cushion(x,d*.61,cw*.974,d*.71,base-.009,seat,c,.37);profile(x,d*.22,cw*.97,d*.30,[[base+seat*.60,.66,.69,0,d*.058],[base+seat,.94,.94,0,d*.044],[h*.72,1,1,0,d*.012],[h*.88,.97,.99,0,-d*.010],[h*.95,.80,.83,0,-d*.023],[h*.975,.42,.49,0,-d*.025]],i%2?c:'#c9c4b8','fabric',36,.60);}
+  profile(arm+cw*.27,d*.39,cw*.47,d*.25,[[base+seat-.012,.61,.52],[base+seat+h*.035,.91,.91],[base+seat+h*.17,1,1,0,-d*.03],[base+seat+h*.28,.83,.82,0,-d*.064],[base+seat+h*.31,.40,.45,0,-d*.073]],'#a4aa91','fabric',28,.64);
  }else if(f.type==='rug'){
   profile(w/2,d/2,w,d,[[0,.99,.99],[h*.4,1,1],[h,1,1]],c,'fabric',40,.32,false);
   profile(w/2,d/2,w*.95,d*.94,[[h+.0004,.98,.98],[h+.001,1,1]],'#e3daca','fabric',40,.32,false);
@@ -93,10 +99,18 @@ function homeDetail(f,emit,bound=null){
   const R=Math.min(w,d)*.33,pot=h*.27;lathe(w/2,d/2,[[0,R*.73],[pot*.05,R*.78],[pot*.91,R],[pot,R],[pot,R*.9],[pot*.90,R*.9]],c,'ceramic',32,false);
   lathe(w/2,d/2,[[pot*.92,R*.88],[pot*.94,R*.88]],'#5c4938','plain',24);
   const x=w/2,z=d/2; tube([[x,pot*.94,z],[x-.025,h*.52,z+.014],[x+.015,h*.92,z]],[.014,.011,.006],'#735b40','wood',12);
-  for(let j=0;j<13;j++){const a=j*2.399963,cy=h*(.40+.50*j/13),reach=Math.min(w,d)*(.30+.11*Math.sin(j*1.7)),L=h*(.16+.025*Math.cos(j)),cx=x+Math.cos(a)*reach,cz=z+Math.sin(a)*reach; tube([[x,cy,z],[cx,cy+L*.30,cz]],[.004,.003],'#61783e','leaf',8);
-   const p=[],N=12;for(let i=0;i<=N;i++){const u=i/N,t=Math.sin(pi*u),wid=Math.min(w,d)*.17*t;const X=Math.max(.006,Math.min(w-.006,cx+Math.cos(a)*L*.34*u)),Z=Math.max(.006,Math.min(d-.006,cz+Math.sin(a)*L*.34*u)),Y=Math.min(h-.012,cy+L*(.30+.68*Math.sin(u*pi*.75)));const clip=(v,k)=>Math.max(.001,Math.min(k-.001,v));p.push([[clip(X-Math.sin(a)*wid,w),Y-.035*t,clip(Z+Math.cos(a)*wid,d)],[X,Math.min(h,Y+.013*t),Z],[clip(X+Math.sin(a)*wid,w),Y-.026*t,clip(Z-Math.cos(a)*wid,d)]]);}
-   if(bound){shapeBound(p.flat());continue;}const col=['#466e3a','#527c3e','#355b34','#719050'][j%4];for(let i=0;i<N;i++)for(let k=0;k<2;k++){const a=p[i][k],b=p[i+1][k],c=p[i+1][k+1],d=p[i][k+1];face([a,b,c,d],col,'leaf');}
+  for(let j=0;j<18;j++){const a=j*2.399963,cy=h*(.34+.56*j/18),R0=Math.min(w,d),reach=R0*(.14+.055*Math.sin(j*1.7)),L=R0*(.28+.055*Math.cos(j)),cx=x+Math.cos(a)*reach,cz=z+Math.sin(a)*reach;
+   const start=[cx,cy+L*.22,cz];tube([[x,cy,z],start],[.0035,.0026],'#61783e','leaf',8);
+   const p=[],N=16,K=8,clip=(v,k)=>Math.max(.001,Math.min(k-.001,v));
+   for(let i=0;i<=N;i++){const u=i/N,t=Math.pow(Math.sin(pi*u),.72)*(1-.17*u),wid=R0*.18*t,row=[];
+    const X=cx+Math.cos(a)*L*u,Z=cz+Math.sin(a)*L*u,Y=Math.min(h-.003,cy+L*(.22+.66*u-.48*u*u));
+    for(let k=0;k<=K;k++){const v=2*k/K-1,off=wid*v;row.push([clip(X-Math.sin(a)*off,w),Y+.013*t*(1-v*v)-.028*t*v*v+.006*t*v*Math.sin(j),clip(Z+Math.cos(a)*off,d)]);}p.push(row);}
+   if(bound){shapeBound(p.flat());continue;}
+   const col=['#466e3a','#527c3e','#355b34','#719050'][j%4];
+   const norm=(i,k)=>unit(cross(sub(p[Math.min(N,i+1)][k],p[Math.max(0,i-1)][k]),sub(p[i][Math.min(K,k+1)],p[i][Math.max(0,k-1)])));
+   for(let i=0;i<N;i++)for(let k=0;k<K;k++){const a=p[i][k],b=p[i+1][k],c=p[i+1][k+1],d=p[i][k+1];face([a,b,c,d],col,'leaf',[norm(i,k),norm(i+1,k),norm(i+1,k+1),norm(i,k+1)]);}
   }
+
  }else if(f.type==='vase'){
   const R=Math.min(w,d)*.48;lathe(w/2,d/2,[[0,R*.69],[h*.055,R*.81],[h*.18,R*.98],[h*.42,R],[h*.68,R*.75],[h*.82,R*.39],[h*.96,R*.33],[h,R*.39],[h,R*.29],[h*.91,R*.27],[h*.78,R*.28],[h*.10,R*.62]],c,'ceramic',40,false);
  }else if(f.type==='outlet'){
