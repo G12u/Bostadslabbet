@@ -2,7 +2,7 @@
    Coordinates are metres, local +z is the front. Geometry, not photo billboards.
    Shapes are lofted, swept or draped; low-cost collision bounds are separate. */
 function homeDetailSupported(f){
- return (f.type==='sink'&&f.finish==='bodal-kitchen'&&f.w>=1&&f.d>=.45&&f.h>=.60)||['table','bed','sofa','rug','curtain','pendant','plant','vase','outlet','washer','dishwasher','keyboard','mouse','coat-rack','ceiling-light','book-stack'].includes(f.type)||
+ return (f.type==='sink'&&f.finish==='bodal-kitchen'&&f.w>=1&&f.d>=.45&&f.h>=.60)||(f.type==='shower'&&f.finish==='bodal-bath')||['wc','basin','table','bed','sofa','rug','curtain','pendant','plant','vase','outlet','washer','dishwasher','keyboard','mouse','coat-rack','ceiling-light','book-stack'].includes(f.type)||
  (f.type==='chair'&&!/kontor|skrivbord/i.test(f.name)&&!(f.w>=.54&&f.d>=.54&&f.h>=.95));
 }
 function homeDetail(f,emit,bound=null){
@@ -56,6 +56,43 @@ function homeDetail(f,emit,bound=null){
   lathe(fx,fz,[[h,.025],[h+.008,.026],[h+.020,.019]],steel,'metal',28);
   tube([[fx,h+.016,fz],[fx,h+.16,fz],[fx,h+.207,fz+.012],[fx,h+.231,fz+.047],[fx,h+.233,fz+.106],[fx,h+.220,fz+.143],[fx,h+.178,fz+.155]],[.013,.013,.013,.012,.012,.012,.011],steel,'metal',24);
   tube([[fx+.012,h+.04,fz],[fx+.045,h+.055,fz],[fx+.065,h+.055,fz+.018]],[.008,.007,.006],steel,'metal',14);
+ }else if(f.type==='wc'){
+  const bowlY=h*.50,closed=f.finish==='bodal-bath',cx=w/2,cz=d*.61;
+  // Glazed porcelain pedestal tapers out into an oval bowl.
+  profile(cx,cz,w*.91,d*.72,[[0,.54,.50,0,-d*.03],[h*.045,.63,.54,0,-d*.03],[h*.14,.55,.52],[h*.28,.69,.66],[h*.40,.94,.94],[bowlY,1,1]],white,'ceramic',40,.88);
+  profile(cx,d*.15,w*.91,d*.29,[[h*.29,.83,.88],[h*.38,1,1],[h*.78,1,1],[h*.94,.91,.94],[h*.985,.76,.80],[h,.61,.68]],white,'ceramic',36,.51);
+  profile(cx,cz,w*.94,d*.71,[[bowlY+.002,.96,.96],[bowlY+.009,1,1],[bowlY+.026,.98,.98],[bowlY+.033,.91,.92]],'#f3f1e9','ceramic',40,.88);
+  // Photo reference has the lid closed; other models get the same closed, clean design.
+  profile(cx,cz,w*.92,d*.69,[[bowlY+.035,.95,.94],[bowlY+.046,1,1],[bowlY+.060,.96,.96],[bowlY+.068,.83,.85]],'#faf8f2','ceramic',40,.88);
+  lathe(cx,d*.15,[[h+.001,.021],[h+.004,.024],[h+.008,.022]],steel,'metal',28);
+ }else if(f.type==='basin'){
+  const depth=Math.min(.115,h*.15),rim=h,cutW=w*.79,cutD=d*.70,x0=(w-cutW)/2,z0=d*.18,z1=z0+cutD,X=w/2,Z=(z0+z1)/2;
+  block(.009,h*.09,.009,w-.018,h-depth-h*.09-.012,d*.90,c,'wood',.25);
+  block(.009,h-depth,.008,w-.018,depth*.72,d*.13,c,'wood',.25);
+  for(let i=0;i<2;i++){const y=h*(.12+i*.345);block(.012,y,d*.923,w-.024,h*.335,d*.074,c,'wood',.25);
+   tube([[w*.21,y+h*.26,d*.994],[w*.21,y+h*.26,d+.020],[w*.79,y+h*.26,d+.020],[w*.79,y+h*.26,d*.994]],[.007,.007,.007,.007],steel,'metal',14);}
+  for(const [x,z,W,D] of [[0,0,x0,d],[w-x0,0,x0,d],[x0,0,cutW,z0],[x0,z1,cutW,d-z1]])block(x,h-.065,z,W,.065,D,white,'ceramic',.23);
+  const make=(y,t)=>ring(X,y,Z,cutW*t/2,cutD*t/2,40,.49);
+  loft([make(rim+.001,1.035),make(rim+.003,1),make(rim-.008,.91),make(rim-depth+.035,.72),make(rim-depth,.53)],white,'ceramic',false);
+  const rr=make(rim-depth,.53);for(let i=0;i<rr.length;i++)face([[X,rim-depth,Z],rr[(i+1)%rr.length],rr[i]],white,'ceramic');
+  lathe(X,Z,[[rim-depth+.001,.017],[rim-depth+.004,.019],[rim-depth+.007,.012]],steel,'metal',24);lathe(X,Z,[[rim-depth+.008,.008],[rim-depth+.010,.008]],dark,'darkglass',16);
+  lathe(X,d*.073,[[h,.025],[h+.007,.025],[h+.024,.017]],steel,'metal',24);
+  tube([[X,h+.019,d*.073],[X,h+.115,d*.073],[X,h+.14,d*.115],[X,h+.137,d*.235],[X,h+.115,d*.27]],[.016,.016,.014,.013,.012],steel,'metal',20);
+  tube([[X+.009,h+.085,d*.074],[X+.05,h+.085,d*.105]],[.007,.007],steel,'metal',12);
+ }else if(f.type==='shower'){
+  // Arc matches the separately rendered transparent panel. No raised tray.
+  const path=Array.from({length:25},(_,i)=>{const a=i*pi/48;return [w*Math.cos(a),.011,d*(1-Math.sin(a))];});
+  tube(path,path.map(()=>.009),steel,'metal',10);
+  for(const a of [0,pi/4,pi/2]){const x=w*Math.cos(a),z=d*(1-Math.sin(a));tube([[x,.015,z],[x,h-.008,z]],[.010,.010],steel,'metal',14);}
+  const x=w*.035,z=d*.43; tube([[x,h*.36,z],[x,h*.91,z]],[.010,.010],steel,'metal',16);
+  for(const y of [h*.38,h*.88])tube([[.001,y,z],[x,y,z]],[.014,.014],steel,'metal',16);
+  tube([[x,h*.455,z-d*.085],[x+.032,h*.455,z-d*.085],[x+.032,h*.455,z+d*.085]],[.022,.021,.021],steel,'metal',16);
+  // The hand shower's hose hangs with a gravity-like arc, not a rigid straight bar.
+  const hose=[[x+.029,h*.44,z+.060],[x+.055,h*.27,z+.070],[x+.074,h*.17,z+.097],[x+.08,h*.15,z+.155],[x+.073,h*.19,z+.195],[x+.05,h*.48,z+.145],[x+.035,h*.75,z+.07],[x+.025,h*.83,z+.025]];
+  tube(hose,hose.map(()=>.0055),'#a6adac','metal',12);
+  tube([[x+.025,h*.81,z+.025],[x+.047,h*.89,z],[x+.082,h*.925,z-.018]],[.011,.012,.022],steel,'metal',24);
+  const a=pi*.27,xx=w*Math.cos(a),zz=d*(1-Math.sin(a));tube([[xx,h*.43,zz],[xx+.012,h*.43,zz+.012],[xx+.012,h*.51,zz+.012],[xx,h*.51,zz]],[.008,.008,.008,.008],steel,'metal',12);
+  lathe(w*.35,d*.35,[[.001,.039],[.004,.041],[.006,.038]],'#8e9896','metal',32);for(let i=0;i<6;i++)tube([[w*.35-.025,.006,d*.35-.02+i*.008],[w*.35+.025,.006,d*.35-.02+i*.008]],[.0014,.0014],dark,'plain',8);
  }else if(f.type==='table'){
   const t=Math.min(.034,h*.08),legR=Math.min(.032,w*.055,d*.07);
   profile(w/2,d/2,w,d,[[h-t,.96,.94],[h-t*.72,1,1],[h-t*.20,1,1],[h,.987,.98]],c,'wood',40,.32);
