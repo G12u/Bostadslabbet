@@ -737,6 +737,545 @@
           "orbit": false
         }
       }
+    },
+    {
+      "id": "bodalsvagen-2a-21774045-v017",
+      "revision": 1,
+      "model": {
+        "schemaVersion": 2,
+        "id": "bodalsvagen-2a-21774045-v017",
+        "name": "Bodalsvägen 2A · v0.17 interiör",
+        "width": 5.9,
+        "depth": 8.3,
+        "height": 2.5,
+        "source": "https://www.hemnet.se/bostad/lagenhet-2rum-baggeby-lidingo-kommun-bodalsvagen-2a-21774045",
+        "notes": "Tolkad från bifogad planritning. Mått på ritningen: sovrum 2,50 × 3,10 m, badrum 1,70 × 1,90 m, vardagsrum 3,30 m brett, kök/vardagsrum 6,30 m långt. Totalmått, väggtjocklek, dörröppningar, fönster, takhöjd och oangivna möbelmått är uppskattade. Area är inte verifierad BOA. Annonsen bekräftar 39 m², vita köksfronter, integrerade vitvaror, ljusa väggar, parkett och helkaklat badrum med dusch. Bildgalleriet gick inte att läsa; materialkulörer, vitvarornas exakta placering, dörrar och inredningsdetaljer är illustrativa. Omgivningen är generisk, inte verklig adressutsikt. Skrivbord, säng och matplats är eget möbleringsförslag.",
+        "floors": [
+          {
+            "x": 1.8,
+            "z": 0,
+            "w": 2.4,
+            "d": 4.6,
+            "color": "#e7d4b8"
+          },
+          {
+            "x": 4.2,
+            "z": 0.35,
+            "w": 1.7,
+            "d": 4.25,
+            "color": "#e7d4b8"
+          },
+          {
+            "x": 0,
+            "z": 4.6,
+            "w": 5.9,
+            "d": 3.7,
+            "color": "#e7d4b8"
+          },
+          {
+            "x": 1.8,
+            "z": 0,
+            "w": 1.7,
+            "d": 1.9,
+            "color": "#c5c6c2",
+            "material": "tile"
+          }
+        ],
+        "walkStart": {
+          "x": 4.8,
+          "z": 0.95,
+          "angle": 0
+        },
+        "rooms": [
+          {
+            "name": "Sovrum",
+            "x": 1.25,
+            "z": 6.75
+          },
+          {
+            "name": "Vardagsrum",
+            "x": 4.25,
+            "z": 6.6
+          },
+          {
+            "name": "Kök",
+            "x": 4.05,
+            "z": 3.45
+          },
+          {
+            "name": "Hall",
+            "x": 4.7,
+            "z": 1.15
+          },
+          {
+            "name": "Badrum",
+            "x": 2.65,
+            "z": 1.1
+          }
+        ],
+        "walls": [
+          {
+            "x1": 1.8,
+            "z1": 0,
+            "x2": 3.55,
+            "z2": 0,
+            "exterior": true,
+            "tileSide": 1
+          },
+          {
+            "x1": 3.55,
+            "z1": 0,
+            "x2": 4.2,
+            "z2": 0,
+            "exterior": true
+          },
+          {
+            "x1": 4.2,
+            "z1": 0,
+            "x2": 4.2,
+            "z2": 0.35,
+            "exterior": true
+          },
+          {
+            "x1": 4.2,
+            "z1": 0.35,
+            "x2": 4.7,
+            "z2": 0.35,
+            "exterior": true
+          },
+          {
+            "x1": 5.6,
+            "z1": 0.35,
+            "x2": 5.9,
+            "z2": 0.35,
+            "exterior": true
+          },
+          {
+            "x1": 5.9,
+            "z1": 0.35,
+            "x2": 5.9,
+            "z2": 8.3,
+            "exterior": true
+          },
+          {
+            "x1": 5.9,
+            "z1": 8.3,
+            "x2": 0,
+            "z2": 8.3,
+            "exterior": true
+          },
+          {
+            "x1": 0,
+            "z1": 8.3,
+            "x2": 0,
+            "z2": 4.6,
+            "exterior": true
+          },
+          {
+            "x1": 0,
+            "z1": 4.6,
+            "x2": 1.8,
+            "z2": 4.6,
+            "exterior": true
+          },
+          {
+            "x1": 1.8,
+            "z1": 4.6,
+            "x2": 1.8,
+            "z2": 1.9,
+            "exterior": true
+          },
+          {
+            "x1": 1.8,
+            "z1": 1.9,
+            "x2": 1.8,
+            "z2": 0,
+            "exterior": true,
+            "tileSide": 1
+          },
+          {
+            "x1": 3.55,
+            "z1": 0,
+            "x2": 3.55,
+            "z2": 0.93,
+            "exterior": false,
+            "tileSide": 1
+          },
+          {
+            "x1": 3.55,
+            "z1": 1.73,
+            "x2": 3.55,
+            "z2": 1.9,
+            "exterior": false,
+            "tileSide": 1
+          },
+          {
+            "x1": 1.8,
+            "z1": 1.9,
+            "x2": 3.55,
+            "z2": 1.9,
+            "exterior": false,
+            "tileSide": -1
+          },
+          {
+            "x1": 3.55,
+            "z1": 1.9,
+            "x2": 4.35,
+            "z2": 1.9,
+            "exterior": false
+          },
+          {
+            "x1": 2.6,
+            "z1": 4.6,
+            "x2": 2.6,
+            "z2": 5.3,
+            "exterior": false
+          },
+          {
+            "x1": 2.6,
+            "z1": 6.45,
+            "x2": 2.6,
+            "z2": 8.3,
+            "exterior": false
+          }
+        ],
+        "windows": [
+          {
+            "x1": 5.9,
+            "z1": 0.5,
+            "x2": 5.9,
+            "z2": 1.4,
+            "exterior": false
+          },
+          {
+            "x1": 5.9,
+            "z1": 2.75,
+            "x2": 5.9,
+            "z2": 3.7,
+            "exterior": false
+          },
+          {
+            "x1": 5.9,
+            "z1": 3.95,
+            "x2": 5.9,
+            "z2": 4.85,
+            "exterior": false
+          },
+          {
+            "x1": 5.9,
+            "z1": 5.12,
+            "x2": 5.9,
+            "z2": 6.04,
+            "exterior": false
+          },
+          {
+            "x1": 5.9,
+            "z1": 6.27,
+            "x2": 5.9,
+            "z2": 7.23,
+            "exterior": false
+          },
+          {
+            "x1": 1.3,
+            "z1": 8.3,
+            "x2": 2.25,
+            "z2": 8.3,
+            "exterior": false
+          },
+          {
+            "x1": 2.75,
+            "z1": 8.3,
+            "x2": 3.65,
+            "z2": 8.3,
+            "exterior": false
+          },
+          {
+            "x1": 3.9,
+            "z1": 8.3,
+            "x2": 4.85,
+            "z2": 8.3,
+            "exterior": false
+          }
+        ],
+        "furniture": [
+          {
+            "name": "Skrivbord",
+            "type": "product-desk-clean",
+            "x": 3.76,
+            "z": 7.85,
+            "w": 2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#eeede8",
+            "r": 180,
+            "fixed": false
+          },
+          {
+            "name": "Säng (antagen 140)",
+            "type": "bed",
+            "x": 0.76,
+            "z": 7.2,
+            "w": 1.4,
+            "d": 2,
+            "h": 0.49,
+            "color": "#b4c5c6",
+            "r": 0,
+            "fixed": false
+          },
+          {
+            "name": "BILLY",
+            "type": "product-billy-80-low",
+            "x": 0.21,
+            "z": 5.85,
+            "w": 0.8,
+            "d": 0.28,
+            "h": 1.06,
+            "color": "#eeede8",
+            "r": 270,
+            "fixed": false
+          },
+          {
+            "name": "Matbord",
+            "type": "table",
+            "x": 4.3,
+            "z": 4.1,
+            "w": 1.2,
+            "d": 0.8,
+            "h": 0.75,
+            "color": "#c7a77e",
+            "r": 0,
+            "fixed": false
+          },
+          {
+            "name": "Herman Miller Embody",
+            "type": "product-embody",
+            "x": 3.76,
+            "z": 7.02,
+            "w": 0.7493,
+            "d": 0.7366,
+            "h": 1.1049,
+            "color": "#323638",
+            "r": 0,
+            "fixed": false
+          },
+          {
+            "name": "Matstol 1",
+            "type": "chair",
+            "x": 3.95,
+            "z": 3.42,
+            "w": 0.42,
+            "d": 0.45,
+            "h": 0.82,
+            "color": "#e1d9c9",
+            "r": 0,
+            "fixed": false
+          },
+          {
+            "name": "Matstol 2",
+            "type": "chair",
+            "x": 4.65,
+            "z": 3.42,
+            "w": 0.42,
+            "d": 0.45,
+            "h": 0.82,
+            "color": "#e1d9c9",
+            "r": 0,
+            "fixed": false
+          },
+          {
+            "name": "Matstol 3",
+            "type": "chair",
+            "x": 3.95,
+            "z": 4.78,
+            "w": 0.42,
+            "d": 0.45,
+            "h": 0.82,
+            "color": "#e1d9c9",
+            "r": 180,
+            "fixed": false
+          },
+          {
+            "name": "Matstol 4",
+            "type": "chair",
+            "x": 4.65,
+            "z": 4.78,
+            "w": 0.42,
+            "d": 0.45,
+            "h": 0.82,
+            "color": "#e1d9c9",
+            "r": 180,
+            "fixed": false
+          },
+          {
+            "name": "Garderob",
+            "type": "wardrobe",
+            "x": 1.25,
+            "z": 4.93,
+            "w": 2.5,
+            "d": 0.58,
+            "h": 2.2,
+            "color": "#e2dfd5",
+            "r": 0,
+            "fixed": true
+          },
+          {
+            "name": "Kök – diskbänk",
+            "type": "sink",
+            "x": 2.12,
+            "z": 3.42,
+            "w": 2.55,
+            "d": 0.6,
+            "h": 0.9,
+            "color": "#f3f1ec",
+            "r": 270,
+            "fixed": true
+          },
+          {
+            "name": "Kök – spis",
+            "type": "stove",
+            "x": 2.73,
+            "z": 2.24,
+            "w": 0.6,
+            "d": 0.6,
+            "h": 0.9,
+            "color": "#f3f1ec",
+            "r": 0,
+            "fixed": true
+          },
+          {
+            "name": "Kyl/frys",
+            "type": "fridge",
+            "x": 3.33,
+            "z": 2.24,
+            "w": 0.6,
+            "d": 0.6,
+            "h": 1.9,
+            "color": "#f3f1ec",
+            "r": 0,
+            "fixed": true
+          },
+          {
+            "name": "Städskåp",
+            "type": "wardrobe",
+            "x": 3.84,
+            "z": 2.24,
+            "w": 0.42,
+            "d": 0.6,
+            "h": 2.1,
+            "color": "#f3f1ec",
+            "r": 0,
+            "fixed": true
+          },
+          {
+            "name": "Duschhörna (uppskattad)",
+            "type": "shower",
+            "x": 2.23,
+            "z": 1.48,
+            "w": 0.8,
+            "d": 0.8,
+            "h": 2,
+            "color": "#bbd5d9",
+            "r": 0,
+            "fixed": true
+          },
+          {
+            "name": "WC",
+            "type": "wc",
+            "x": 2.15,
+            "z": 0.82,
+            "w": 0.39,
+            "d": 0.65,
+            "h": 0.82,
+            "color": "#f1f0eb",
+            "r": 270,
+            "fixed": true
+          },
+          {
+            "name": "Handfat",
+            "type": "basin",
+            "x": 3.03,
+            "z": 0.25,
+            "w": 0.52,
+            "d": 0.42,
+            "h": 0.82,
+            "color": "#f5f4ef",
+            "r": 0,
+            "fixed": true
+          },
+          {
+            "name": "Fast schakt",
+            "type": "cabinet",
+            "x": 5.61,
+            "z": 8.02,
+            "w": 0.55,
+            "d": 0.55,
+            "h": 2.5,
+            "color": "#e5e3db",
+            "r": 0,
+            "fixed": true
+          },
+          {
+            "name": "Samsung Odyssey OLED G8 34″",
+            "type": "product-g8-g85sb",
+            "x": 3.76,
+            "z": 8.08,
+            "w": 0.8136,
+            "d": 0.1928,
+            "h": 0.5223,
+            "lift": 0.75,
+            "r": 180,
+            "color": "#b9bdbe",
+            "fixed": false
+          },
+          {
+            "name": "Överskåp (uppskattade)",
+            "type": "wall-cabinet",
+            "x": 2.005,
+            "z": 3.42,
+            "w": 2.55,
+            "d": 0.35,
+            "h": 0.68,
+            "lift": 1.47,
+            "r": 270,
+            "color": "#f3f1ec",
+            "fixed": true
+          }
+        ],
+        "environment": {
+          "preset": "courtyard",
+          "height": 3,
+          "orbit": false
+        },
+        "doors": [
+          {
+            "x1": 4.7,
+            "z1": 0.35,
+            "x2": 5.6,
+            "z2": 0.35,
+            "height": 2.05,
+            "open": false,
+            "swing": 1
+          },
+          {
+            "x1": 3.55,
+            "z1": 0.93,
+            "x2": 3.55,
+            "z2": 1.73,
+            "height": 2.05,
+            "open": true,
+            "swing": -1
+          },
+          {
+            "x1": 2.6,
+            "z1": 5.3,
+            "x2": 2.6,
+            "z2": 6.45,
+            "height": 2.05,
+            "open": true,
+            "swing": 1
+          }
+        ]
+      }
     }
   ]
 }
