@@ -57,3 +57,5 @@
 - v0.17: Bodalsvägen 2A 21774045 separat publicerad interiörmodell från tidigare plan, annonsbeskrivning verifierad men bilder ej åtkomliga. Markera antaganden; ingen fotoexakt eller adressbaserad utsikt. Kök/badrumskomponenter, kakelfogar och dörrdetaljer. Privata GLB kopplas lokalt. Behåll tidigare modeller. v0.18 hemdetaljer, v0.19 omgivning.
 
 - v0.17.1: Annonsbilder används för faktisk appgeometri/material, aldrig som marknadsföringsmockup. Separat fotoreferensmodell, uppskattade mått, ingen privat GLB eller annonsbild i repo. Fortsätt v0.18/v0.19 enligt plan.
+
+- v0.17.2: ugnsfront utan överlappande generisk lucka, BILLY flyttad i ny separat publicerad modell. v0.18: användarens uttryckliga krav är omsorgsfull visuell kvalitet, inte lätt rundade lådor. Bedöm faktiskt renderade möbler när möjligt; föreslå lämpliga externa modeller där egen geometri inte räcker. Bevara prestanda, tidigare modeller och privat data. v0.19 omgivning.

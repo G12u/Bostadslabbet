@@ -1,4 +1,4 @@
-# Bostadslabbet v0.17.1
+# Bostadslabbet v0.17.2
 
 Mobilanpassad statisk webbapp, utan externa bibliotek eller konto. Första riktiga modellen: Bodalsvägen 2A (uppskattad utifrån användarens ritning). Ingen automatisk OCR eller server-AI; ChatGPT tolkar ritning och skapar JSON i chatt. Inga personliga uppgifter behöver publiceras.
 
@@ -151,3 +151,8 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 
 ## v0.17.1 – fotokorrigering
 - Användarens annonsbilder (främst ej AI-märkta) som direkt referens för separat publicerad Bodalsvägen-modell. Varm, procedurvarierad ekparkett, träbänkar, släta köksfronter, inbyggd mikro, vitt stänkskydd, högskåp, mörk kommod, spegelliknande skåp utan faktisk reflektion, små mörka golvplattor, rektangulärt väggkakel, rundad duschram med transparent Three.js-glas, ljus hallklinker och elementskydd/fönsterbrädor. Egna möbler kvar; skrivbord/monitor/stol flyttade 12 cm från väggen. Dimensioner och exakta placeringar uppskattade. Inga annonsbilder, privata GLB eller marknadsföringsbilder publicerade. Ingen bekräftad tvättmaskin/diskmaskinplacering; inte tillagd. Omgivning fortfarande generell. Syntax, modellvalidering och komponentgeometri testade; visuellt mobiltest återstår. v0.18 hemdetaljer, v0.19 omgivning; ingen versionsändring utanför planen.
+
+## v0.17.2 – korrigering av bokhylla och ugn
+- BILLY i separat publicerad Bodalsvägen-modell flyttad från (0,21; 5,85) till (0,15; 5,65), med cirka 5 cm till sängens fotända, 3 cm till garderoben och 1 cm till ytterväggen. Öppning mot rummet. Övriga möbler och tidigare bostäder oförändrade.
+- Ugnens generiska skåplucka ersatt med separat ugnsfront, passbitar, svart emalj, innerglas, handtag, två vred och display. Kontrollpanelen och luckan ligger i separata höjdintervall, glas och reglage på separata djup. Mikrons paneldetaljer har också separata djup. Ingen generell material-/möbelombyggnad i denna fixversion. Syntax, modellvalidering, komponent- och frontplanskontroller godkända. Visuellt iPhone-test återstår. Cache v0172.
+- v0.18: prioritera faktisk visuell kvalitet och hemtrevnad, inte antal funktioner; mer organiska och välgjorda standardmöbler, textilier/material och hemdetaljer. Överväg licensmässigt lämpliga externa 3D-modeller om egen geometri inte når önskad kvalitet. Inga påhittade skärmbilder eller marknadsföringsbilder. v0.19 omgivning.

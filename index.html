@@ -28,7 +28,7 @@ main[data-ui="simple"] .advanced-only{display:none!important}
 #editor .advanced-only{font-size:13px}
 #simpleStorageNote{font-size:12px;color:#a12727}
 @media(max-width:680px){header{gap:6px}.header-controls{justify-content:flex-start;max-width:100%}#uiModes button{min-height:44px;padding:8px 11px}#appTabs button{padding:8px 9px}}
-</style><main data-ui="simple"><header><div><h1>Bostadslabbet</h1><small class="version">Version 0.17.1 · planera i skala</small></div><div class="header-controls"><div id="uiModes" role="group" aria-label="Detaljnivå i gränssnittet"><button id="simpleMode" class="active" aria-pressed="true">Enkelt</button><button id="advancedMode" aria-pressed="false">Avancerat</button></div><nav id="appTabs" class="advanced-only" aria-label="Appens flikar"><button id="homesTab" class="active" aria-pressed="true">Bostäder</button><button id="toolsTab" aria-pressed="false">3D-verktyg</button></nav></div></header>
+</style><main data-ui="simple"><header><div><h1>Bostadslabbet</h1><small class="version">Version 0.17.2 · planera i skala</small></div><div class="header-controls"><div id="uiModes" role="group" aria-label="Detaljnivå i gränssnittet"><button id="simpleMode" class="active" aria-pressed="true">Enkelt</button><button id="advancedMode" aria-pressed="false">Avancerat</button></div><nav id="appTabs" class="advanced-only" aria-label="Appens flikar"><button id="homesTab" class="active" aria-pressed="true">Bostäder</button><button id="toolsTab" aria-pressed="false">3D-verktyg</button></nav></div></header>
 <section class="panel viewer" id="viewer" aria-label="Bostadsvy"><div class="viewer-top"><select id="library" aria-label="Sparade bostäder"></select><button id="expandView" aria-pressed="false">⛶ Stor vy</button></div><div class="view-toolbar"><div class="view-tabs" role="group" aria-label="Visningsläge"><button data-mode="orbit" class="active">3D</button><button data-mode="plan">Planritning</button><button data-mode="walk">Gå runt</button></div><div class="view-tools" id="zoomTools"><button id="minus" aria-label="Zooma ut">−</button><button id="plus" aria-label="Zooma in">+</button></div></div><div class="stage"><canvas id="scene" aria-label="Interaktiv modell av bostaden"></canvas><div id="perfOverlay" hidden></div><div id="touchTrace" hidden></div><div id="touchDot" hidden></div><div class="hint" id="hint">Om modellen är tom körs inte JavaScript i förhandsvisningen. Öppna webbappen i Safari.</div></div><div class="viewer-footer"><div class="bar" id="orbitButtons"><button id="ol" class="advanced-only">↶ Vrid</button><button id="or" class="advanced-only">Vrid ↷</button><button id="tilt" class="advanced-only">Vinkla</button><button id="panOrbit" aria-pressed="false">Panorera</button><button id="focusOrbit">Fokusera möbel</button></div><div class="bar" id="nudge" style="display:none"><button class="advanced-only" data-nudge="left">←</button><button class="advanced-only" data-nudge="up">↑</button><button class="advanced-only" data-nudge="down">↓</button><button class="advanced-only" data-nudge="right">→</button><small class="advanced-only">Flytta 10 cm</small><button id="measurePlan" aria-pressed="false">Mät</button><button id="clearMeasure" hidden>Rensa mått</button></div><div id="walk" class="walk"><div class="walk-directions" role="group" aria-label="Gå i fyra riktningar"><button class="forward" data-move="forward" aria-label="Gå framåt">↑</button><button class="side-left" data-move="strafeLeft" aria-label="Gå åt vänster">←</button><button class="back" data-move="back" aria-label="Gå bakåt">↓</button><button class="side-right" data-move="strafeRight" aria-label="Gå åt höger">→</button></div><div class="walk-turn" role="group" aria-label="Vrid kameran"><button data-move="left" aria-label="Vrid vänster">↶<small>Vrid</small></button><button data-move="right" aria-label="Vrid höger">↷<small>Vrid</small></button></div></div><button id="home">Centrera</button></div><div class="viewer-meta"><strong id="title"></strong><small id="area"></small><p class="notice" id="status"></p><p id="simpleStorageNote" hidden role="status"></p><p class="notice" id="environmentTag" hidden></p><p class="notice" id="measureStatus" hidden role="status"></p></div></section>
 <section class="panel library-panel"><details id="libraryPanel"><summary>Bostadsbibliotek <small id="libraryCount"></small></summary><div class="bar"><button id="pasteModel" class="active">Importera bostad</button><button id="syncModels">Hämta publicerade bostäder</button></div><details id="syncSettings" class="advanced-only"><summary>Automatisk hämtning</summary><label><input id="autoSync" type="checkbox"> Hämta nya publicerade modeller när appen öppnas</label><p class="notice">Det gemensamma biblioteket är publikt. Dina egna ändringar, borttagningar och lokala modeller skickas aldrig dit.</p></details><p class="notice" id="syncMsg" role="status" aria-live="polite" hidden></p><p class="notice" id="quickMsg" role="status" aria-live="polite" hidden></p><div id="pasteFallback" hidden><label for="quickJson">Klistra in bostadsmodell eller modellänk</label><textarea id="quickJson" spellcheck="false" placeholder="Tryck länge och välj Klistra in"></textarea><div class="bar"><button id="quickLoad">Importera modell</button><button id="quickCancel">Avbryt</button></div></div><div class="bar"><button id="renameHome">Byt namn</button><button id="saveAs">Skapa kopia</button><button id="deleteHome" style="color:#a03939" aria-label="Ta bort vald sparad bostad">Ta bort bostad</button></div><p class="notice" id="libraryMsg" role="status" aria-live="polite" hidden></p><button id="reset" class="advanced-only">Återställ Bodalsvägen</button></details></section>
 
@@ -51,18 +51,42 @@ function fixtureParts(f){
  function q(x,z,W,D,y,H,col,r=.008,b=.002,spin=0){add(x*w,z*d,W*w,D*d,y*h,H*h,col,r,b,spin);}
  function fronts(lo,hi,n){for(let i=0;i<n;i++){const x=i/n+.004,W=1/n-.008;q(x,.925,W,.075,lo,hi-lo,c,.004,.001);if(!photo)q(x+.045/n,.997,W*.65,.014,hi-.07,.023,steel,.004,.001);}}
  if(f.type==='sink'||f.type==='stove'){
-  q(.025,.025,.95,.89,0,.09,'#c6c4bb');q(0,0,1,.92,.09,.86,c);fronts(.105,.93,Math.max(1,Math.round(w/.6)));q(0,0,1,1,.95,.05,photo?'#95633e':'#b7b2a7',.009,.003);if(photo)for(let i=0;i<5;i++)q(0,i*.19,1,.012,1,.001,['#b18155','#805232','#a57045'][i%3],.001,.0002);
+  q(.025,.025,.95,.89,0,.09,'#c6c4bb');q(0,0,1,.92,.09,.86,c);
+  if(f.type==='sink')fronts(.105,.93,Math.max(1,Math.round(w/.6)));
+  q(0,0,1,1,.95,.05,photo?'#95633e':'#b7b2a7',.009,.003);if(photo)for(let i=0;i<5;i++)q(0,i*.19,1,.012,1,.001,['#b18155','#805232','#a57045'][i%3],.001,.0002);
   if(f.type==='sink'){
    const bw=Math.min(.48,w*.52),bx=w*.5-bw/2,zz=d*.17,bd=d*.64;
    add(bx-.018,zz-.018,bw+.036,bd+.036,h,.012,steel,.025,.004);add(bx,zz,bw,bd,h+.012,.004,'#7b898a',.023,.001);add(bx+.018,zz+.018,bw-.036,bd-.036,h+.016,.003,'#879697',.023,.001);
    add(w*.5-.017,d*.075,.034,.034,h,.19,steel,.014,.004);add(w*.5-.017,d*.075,.034,d*.26,h+.155,.035,steel,.013,.004);
   }else{
    q(.055,.11,.89,.76,1,.012,black,.012,.003);for(const X of [.26,.64])for(const Z of [.22,.59])q(X-.12,Z-.12,.24,.24,1.012,.003,'#3e4242',Math.min(w,d)*.11,.001);
-   q(.075,.932,.85,.07,.17,.48,'#323839',.007,.002);q(.115,.998,.77,.012,.22,.33,'#161f22');q(.10,1,.8,.034,.60,.025,steel);q(.075,.932,.85,.068,.69,.15,'#343b3c');for(const X of [.15,.34,.66,.85])q(X-.035,1,.07,.027,.75,.055,steel);
+   // Dedicated oven installation: no full cabinet door behind the oven.
+   // Front pieces are separated in height or depth; no overlapping coplanar faces.
+   q(.004,.917,.992,.075,.105,.052,c,.003,.001); // lower filler
+   q(.004,.917,.041,.075,.164,.729,c,.003,.001);
+   q(.955,.917,.041,.075,.164,.729,c,.003,.001);
+   q(.004,.917,.992,.075,.900,.045,c,.003,.001);
+   q(.051,.919,.898,.075,.164,.516,'#202426',.007,.002); // enamel door
+   q(.105,.995,.790,.008,.215,.347,'#10191c',.006,.002); // recessed-looking black glass
+   q(.137,1.004,.726,.002,.237,.297,'#344247',.005,.0004); // subtle inner pane
+   q(.159,1.007,.682,.002,.278,.003,'#778181',.0004,.0001);
+   q(.159,1.007,.682,.002,.361,.003,'#778181',.0004,.0001);
+   q(.128,.994,.045,.042,.605,.031,black,.006,.002);
+   q(.827,.994,.045,.042,.605,.031,black,.006,.002);
+   q(.128,1.037,.744,.021,.608,.025,steel,.006,.002); // handle
+   q(.051,.919,.898,.077,.691,.202,'#202426',.005,.001);
+   for(const X of [.205,.795]){
+    const radius=Math.min(.025,w*.055,h*.045),cx=X*w,cy=.793*h;
+    add(cx-radius,d*.997,radius*2,.021,cy-radius,radius*2,'#777f80',radius*.46,.003);
+    add(cx-radius*.76,d*.997+.022,radius*1.52,.004,cy-radius*.76,radius*1.52,'#c0c5c3',.001,.001);
+    add(cx-.0015,d*.997+.027,.003,.001,cy+radius*.22,radius*.45,'#474e4e',.0003,.0001);
+   }
+   q(.355,.997,.29,.007,.752,.078,'#11191c',.003,.001);
+   q(.389,1.005,.222,.002,.77,.036,'#566563',.001,.0003);
   }
  }else if(['fridge','wardrobe','wall-cabinet'].includes(f.type)){
   q(0,0,1,.92,0,1,c);if(f.type==='fridge'){fronts(.015,.33,1);fronts(.34,.985,1);}
-  else if(photo&&f.type==='wall-cabinet'&&w>1.2){const n=Math.max(2,Math.round(w/.6)),i=Math.min(2,n-1),slot=1/n;for(let j=0;j<n;j++){let x=j*slot+.004,W=slot-.008;q(x,.925,W,.075,j===i?.40:.014,j===i?.586:.972,c,.004,.001);if(j===i){q(x,.925,W,.075,.014,.375,'#1b2022');q(x+W*.09,1,W*.66,.006,.07,.26,'#343c3e');q(x+W*.83,1,W*.075,.009,.21,.08,'#747f7c');}}}
+  else if(photo&&f.type==='wall-cabinet'&&w>1.2){const n=Math.max(2,Math.round(w/.6)),i=Math.min(2,n-1),slot=1/n;for(let j=0;j<n;j++){let x=j*slot+.004,W=slot-.008;q(x,.925,W,.075,j===i?.40:.014,j===i?.586:.972,c,.004,.001);if(j===i){q(x,.925,W,.075,.014,.375,'#1b2022');q(x+W*.08,1.004,W*.65,.006,.068,.265,'#343c3e');q(x+W*.80,1.004,W*.14,.005,.060,.282,'#242a2c');q(x+W*.825,1.010,W*.09,.003,.252,.047,'#697c7c');q(x+W*.835,1.010,W*.07,.007,.093,.055,'#838b89');}}}
   else {fronts(.014,.986,Math.max(1,Math.round(w/.6)));if(f.finish==='bodal-hood')q(.025,.25,.95,.77,0,.035,'#a8a9a5');}
   if(photo&&f.type==='fridge')for(let j=0;j<7;j++)q(.18+j*.09,.95,.06,.02,.006,.018,'#555b59');
  }else if(f.type==='radiator-cover'){
