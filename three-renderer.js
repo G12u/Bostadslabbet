@@ -8,14 +8,14 @@ export function meshBuffers(asset,f){
  for(let i=0,j=0;i<pos.length;i+=9,j++){const n=faces[j],c=asset.colors[j];for(let k=i;k<i+9;k+=3){let x=0,y=0,z=0;for(const v of groups.get(key(k,c))||[n])if(n[0]*v[0]+n[1]*v[1]+n[2]*v[2]>=.72){x+=v[0];y+=v[1];z+=v[2];}const l=Math.hypot(x,y,z);norm.set(l?[x/l,y/l,z/l]:n,k);}}
  return {pos,norm,col};
 }
-export function createThreeRenderer(canvas){
+export function createThreeRenderer(canvas,onLost=()=>{}){
  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.domElement.className='three-layer';renderer.domElement.hidden=true;renderer.domElement.setAttribute('aria-hidden','true');canvas.parentNode.insertBefore(renderer.domElement,canvas);
  renderer.setClearColor(0xe8eeea,1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.07,250),world=new T.Group();scene.add(world);scene.add(new T.HemisphereLight(0xfffaf0,0xa7b0a7,1.35));
  const sun=new T.DirectionalLight(0xfff9ef,1.7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;sun.shadow.radius=2;scene.add(sun,sun.target);
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0,side:T.DoubleSide});
  let last='',lost=false,oldW=0,oldH=0,oldRatio=0;
- renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;renderer.domElement.hidden=true;});
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;renderer.domElement.hidden=true;onLost();});
  function addMesh(p,n,c,kind){if(!p.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p instanceof Float32Array?p:new Float32Array(p),3));g.setAttribute('normal',new T.BufferAttribute(n instanceof Float32Array?n:new Float32Array(n),3));g.setAttribute('color',new T.BufferAttribute(c instanceof Float32Array?c:new Float32Array(c),3));g.computeBoundingSphere();const m=new T.Mesh(g,material);m.castShadow=kind==='object';m.receiveShadow=true;world.add(m);}
  function rebuild(args){for(const m of [...world.children]){world.remove(m);m.geometry.dispose();}const batches=new Map(),colors=new Map();let used=0;
  const sink={face(points,color,kind,normal){let b=batches.get(kind);if(!b)batches.set(kind,b={p:[],n:[],c:[]});let rgb=colors.get(color);if(!rgb){const q=new T.Color(color);rgb=[q.r,q.g,q.b];colors.set(color,rgb);}for(let i=1;i<points.length-1;i++){const A=points[0],B=points[i],C=points[i+1],u=B.map((v,k)=>v-A[k]),v=C.map((v,k)=>v-A[k]),cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],raw=normal||cross,l=Math.hypot(...raw);if(l<1e-12||Math.hypot(...cross)<1e-12)continue;const n=raw.map(x=>x/l),order=n.reduce((a,x,j)=>a+x*cross[j],0)<0?[A,C,B]:[A,B,C];for(const p of order){b.p.push(...p);b.n.push(...n);b.c.push(...rgb);}}},
