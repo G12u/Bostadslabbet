@@ -114,7 +114,7 @@ function fixtureParts(f){
 
 function drawDetailedFurniture(f, selected, cam, face, tint, orbit, collect=null, allFaces=false) {
   const {w,d,h,color:c}=f;const lift=f.lift||0;
-  const custom=homeDetailSupported(f),special=custom?null:productParts(f)||fixtureParts(f);if(!custom&&!special&&!['desk','table','bed','chair','shelf','sofa'].includes(f.type))return false;
+  const custom=typeof homeDetailSupported==='function'&&homeDetailSupported(f),special=custom?null:productParts(f)||fixtureParts(f);if(!custom&&!special&&!['desk','table','bed','chair','shelf','sofa'].includes(f.type))return false;
   const a=(f.r||0)*Math.PI/180, ca=Math.cos(a), sa=Math.sin(a);
   const world=(x,y,z)=>[f.x+(x-w/2)*ca-(z-d/2)*sa,y+lift,f.z+(x-w/2)*sa+(z-d/2)*ca];
   const light=n=>surfaceLight(n,.70,.30);
