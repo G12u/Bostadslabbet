@@ -175,8 +175,9 @@ export function createEnvironment(T){
  const shade=new T.MeshBasicMaterial({map:shadowTex,transparent:true,opacity:.26,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
  const groundGeo=new T.PlaneGeometry(200,200);groundGeo.rotateX(-PI/2);const guv=groundGeo.attributes.uv;for(let i=0;i<guv.count;i++)guv.setXY(i,guv.getX(i)*100,guv.getY(i)*100);
  const ground=new T.Mesh(groundGeo,surfaceMaterial('grass'));root.add(ground,surfaces);
- const skyTex=new T.DataTexture(skyPixels(),512,256,T.RGBAFormat);skyTex.colorSpace=T.SRGBColorSpace;skyTex.wrapS=T.RepeatWrapping;skyTex.magFilter=T.LinearFilter;skyTex.minFilter=T.LinearFilter;skyTex.needsUpdate=true;
- const sky=new T.Mesh(new T.SphereGeometry(160,32,18),new T.MeshBasicMaterial({map:skyTex,side:T.BackSide,depthWrite:false,fog:false,toneMapped:false}));sky.frustumCulled=false;sky.renderOrder=-1000;root.add(sky);
+ // Defer sky pixels until the first enabled exterior, not ordinary 3D app startup.
+ const sky=new T.Mesh(new T.SphereGeometry(160,32,18),new T.MeshBasicMaterial({color:'#cbdde5',side:T.BackSide,depthWrite:false,fog:false,toneMapped:false}));sky.frustumCulled=false;sky.renderOrder=-1000;root.add(sky);
+ function prepareSky(){if(sky.material.map)return;const t=new T.DataTexture(skyPixels(),512,256,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearFilter;t.needsUpdate=true;sky.material.color.set('#ffffff');sky.material.map=t;sky.material.needsUpdate=true;}
  let last='',builds=0,instances=0;
  function surfaceMeshes(items){
   const batches=new Map();for(const o of items){let p=batches.get(o.finish);if(!p)batches.set(o.finish,p=[]);const c=Math.cos(o.yaw),s=Math.sin(o.yaw),y=o.y+o.h/2;const world=([x,z])=>[o.x+c*x+s*z,y,o.z-s*x+c*z];
@@ -185,7 +186,7 @@ export function createEnvironment(T){
   for(const [finish,p] of batches){const g=new T.BufferGeometry(),uv=[],n=[];for(let i=0;i<p.length;i+=3){uv.push(p[i]/(finish==='paving'?1.2:2),p[i+2]/(finish==='paving'?1.2:2));n.push(0,1,0);}g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.computeBoundingSphere();surfaces.add(new T.Mesh(g,surfaceMaterial(finish)));}
  }
  function update(model,settings,mode,cam,az){const enabled=settings.preset!=='off'&&(mode==='walk'||settings.orbit);root.visible=enabled;if(!enabled)return false;
-  const signature=JSON.stringify([model.width,model.depth,settings.preset,settings.height]);
+  prepareSky();const signature=JSON.stringify([model.width,model.depth,settings.preset,settings.height]);
   if(signature!==last){for(const group of groups){for(const mesh of group.children)mesh.dispose();root.remove(group);}groups.length=0;for(const mesh of [...surfaces.children]){mesh.geometry.dispose();surfaces.remove(mesh);}const layout=environmentLayout(model.width,model.depth,settings);builds++;instances=0;ground.position.set(model.width/2,layout.ground-.035,model.depth/2);ground.material=surfaceMaterial(settings.preset==='urban'?'paving':'grass');surfaceMeshes(layout.groups.flatMap(s=>s.items.filter(o=>o.surface)));
    for(const side of layout.groups){const group=new T.Group();group.userData={nx:side.nx,nz:side.nz};const batches=new Map();for(const o of side.items){if(o.surface)continue;const key=o.shape+'|'+o.finish;let items=batches.get(key);if(!items)batches.set(key,items=[]);items.push(o);}
     for(const items of batches.values()){const {shape,finish}=items[0],mesh=new T.InstancedMesh(geometries[shape],finish==='shadow'?shade:finish==='glass'?glass:finish==='facade'?facadeMaterial:solid,items.length);instances+=items.length;
