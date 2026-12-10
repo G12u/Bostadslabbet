@@ -111,7 +111,7 @@ export function environmentLayout(width,depth,settings){
    band(0,2.0,.015,'paving');band(2,5.1,0,'grass');band(5.1,7.0,.025,'gravel');band(7,19,0,'grass');band(19,22,.04,'paving');band(22,70,0,'grass');
    const A=Math.min(range(3.6),Math.max(1.4,s.span*.32));patch(0,3.55,.018,Math.min(1.5,s.span*.55),3.1,'paving');
    if(A>1.0){shrubs(-A,3.4,Math.min(1.9,A),123,0,true);shrubs(A,3.6,Math.min(1.8,A),133,0,true);}
-   bench(-Math.min(range(8),3.4),7.65);bench(Math.min(range(8),3.4),7.65);lamp(-1.35,7.55,0,3.1);
+   bench(-Math.min(range(8),3.4),7.65);shrubs(Math.min(range(8),3.4),7.75,1.35,3210,0,true);lamp(-1.35,7.55,0,3.1);
    // Continuous pedestrian route between lawn panels and the opposite entrances.
    patch(0,13,.018,1.55,12,'gravel');
    treeRow(12,4,5.9,321);
@@ -120,7 +120,7 @@ export function environmentLayout(width,depth,settings){
    const plaza=Math.min(range(9.4),Math.max(3.0,s.span*.50));patch(plaza,9.5,.018,2.9,2.3,'paving',true);bench(plaza,9.9,.018);shrubs(plaza+1.15,10.05,1.1,511,0,true);
    row(22.8,3,1110,{grade:0,pitched:true,balconies:true});row(48,2,1230,{far:true,pitched:true});
   }else if(preset==='urban'){
-   band(0,4.7,.12,'paving');band(4.7,4.9,.10,'curb');band(4.9,11.9,0,'asphalt');band(11.9,12.1,.10,'curb');band(12.1,15.2,.12,'paving');band(15.2,70,.12,'paving');
+   band(0,4.7,.12,'paving');band(4.7,4.9,.10,'curb');band(4.9,11.9,0,'asphalt');band(11.9,12.1,.10,'curb');band(12.1,15.2,.12,'paving');band(15.2,27,.12,'paving');band(27,35,0,'grass');band(35,37,.025,'gravel');band(37,52,.12,'paving');band(52,70,0,'grass');
    const crossing=-Math.min(range(8.4)-1.2,Math.max(2.0,s.span*.34+1.5)),extent=s.span/2+6.6;
    for(let i=-Math.floor(extent/3);i<=Math.floor(extent/3);i++){const a=i*3;if(Math.abs(a-crossing)>2.0)box(a,8.4,.011,1.30,.009,.085,'#dedbd0',{role:'road-marking'});}
    for(let i=0;i<8;i++)box(crossing,5.35+i*.83,.012,2.25,.010,.37,'#e3dfd3',{role:'crosswalk'});
@@ -128,7 +128,7 @@ export function environmentLayout(width,depth,settings){
    const other=Math.min(range(11),Math.max(3.2,s.span/2+2));if(Math.abs(other-crossing)>3.3)car(other,10.82,977,0);
    const R=Math.min(range(3.3),Math.max(2.4,s.span/2+.75));for(const sign of [-1,1]){const a=sign*R;if(R>1.2){patch(a,3.35,.124,1.12,1.12,'soil');tree(a,3.35,sign<0?3.9:4.7,620+sign,.12,'birch');}}
    lamp(0,13.2,.12,4.6);if(range(3.5)>4.4)lamp(-range(3.5)+.6,3.9,.12,4.6);
-   row(15.5,3,2010,{grade:.12,pitched:false,balconies:true});row(39,3,2210,{grade:.12,far:true,pitched:true});treeRow(32,3,6,2600,.12);
+   row(15.5,3,2010,{grade:.12,pitched:false,balconies:true});row(39,3,2210,{grade:.12,far:true,pitched:true});treeRow(32,3,6,2600,0);
   }
   return {...s,items};
  });
