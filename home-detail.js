@@ -197,7 +197,7 @@ function homeDetail(f,emit,bound=null){
    for(let j=0;j<5;j++){const a=j*2*pi/5+.28,reach=S*(.17+.035*(j%3)),top=h*(.85+.025*j),root=[X+Math.cos(a)*R*.09,H*.61,Z+Math.sin(a)*R*.09];
     const neck=[X+Math.cos(a)*R*.13,H*.99,Z+Math.sin(a)*R*.13],mid=[X+Math.cos(a)*reach*.46,H+(top-H)*.53,Z+Math.sin(a)*reach*.46],tip=[X+Math.cos(a)*reach,top,Z+Math.sin(a)*reach];
     tube([root,neck,mid,tip],[.0018,.0016,.0012,.00065],'#677c4d','leaf',7,false);
-    for(let k=0;k<4;k++){const t=.17+k*.22,p=mid.map((v,i)=>neck[i]+(tip[i]-neck[i])*t),angle=a+(k%2?1:-1)*(1.02+.18*j),L=S*(.145-.014*k),W=L*.37;
+    for(let k=0;k<4;k++){const t=.17+k*.22,p=mid.map((v,i)=>t<=.53?mix(neck[i],v,t/.53):mix(v,tip[i],(t-.53)/.47)),angle=a+(k%2?1:-1)*(1.02+.18*j),L=S*(.145-.014*k),W=L*.37;
      const e=[Math.cos(angle),0,Math.sin(angle)],v=[-e[2],0,e[0]],base=[p[0],p[1],p[2]],end=[p[0]+e[0]*L,p[1]+L*.30,p[2]+e[2]*L],rows=[];
      for(let q=0;q<=8;q++){const u=q/8,bend=Math.sin(pi*u),row=[];for(let n=-1;n<=1;n++){const off=n*W*Math.pow(bend,.75);row.push([mix(base[0],end[0],u)+v[0]*off,mix(base[1],end[1],u)+L*.13*bend*(1-n*n),mix(base[2],end[2],u)+v[2]*off]);}rows.push(row);}
      if(bound){shapeBound(rows.flat());continue;}

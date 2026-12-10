@@ -170,3 +170,5 @@ Versionsnumren är milstolpar, inte deadlines. v0.x är beta. Före v1.0 bör pe
 - Varm, subtil procedurgenererad tapet med UV-koordinater längs väggen; kakel, foder och glas behåller sina material. Ingen extern texturhämtning.
 - Ny separat publicerad Bodalsvägen-modell med högerhänt mus (rotation 180°) och gröna kvistar i vasen. Äldre modeller, privata importer och lokala ändringar bevaras.
 - Diagnostiken visar ackumulerat antal scenbyggen. Kontrollera på iPhone att räknaren är stabil under en hel 3D-rotation; CPU-tid mäts fortfarande på CPU, inte GPU. Extra väggmesh innebär några fler draw calls och viss extra geometri i minnet. Fysisk iPhone-/Safari-testning återstår.
+
+Verifiering före publicering: 14 kontroller av syntax, feed, mått, mus/vas och cache, samt 12 kontroller av vägggeometri och renderarlogik med simulerad Three.js-miljö. Vid 24 kameravinklar matchade den synliga geometrin v0.18; under 120 kamerasteg återanvändes samtliga meshobjekt, inga geometrier frigjordes och ingen extra skuggkartuppdatering begärdes. Redigering och vybyte byggde om scenen som avsett. Detta är inte ett uppmätt GPU- eller iPhone-prestandatest.
