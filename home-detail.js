@@ -190,7 +190,21 @@ function homeDetail(f,emit,bound=null){
   }
 
  }else if(f.type==='vase'){
-  const R=Math.min(w,d)*.48;lathe(w/2,d/2,[[0,R*.69],[h*.055,R*.81],[h*.18,R*.98],[h*.42,R],[h*.68,R*.75],[h*.82,R*.39],[h*.96,R*.33],[h,R*.39],[h,R*.29],[h*.91,R*.27],[h*.78,R*.28],[h*.10,R*.62]],c,'ceramic',40,false);
+  const filled=f.finish==='vase-branches',H=filled?h*.51:h,R=Math.min(w,d)*(filled?.269:.48);
+  lathe(w/2,d/2,[[0,R*.69],[H*.055,R*.81],[H*.18,R*.98],[H*.42,R],[H*.68,R*.75],[H*.82,R*.39],[H*.96,R*.33],[H,R*.39],[H,R*.29],[H*.91,R*.27],[H*.78,R*.28],[H*.10,R*.62]],c,'ceramic',40,false);
+  // Airy eucalyptus-style sprigs; vase body retains its original 14 x 22 cm proportions.
+  if(filled){const X=w/2,Z=d/2,S=Math.min(w,d);
+   for(let j=0;j<5;j++){const a=j*2*pi/5+.28,reach=S*(.17+.035*(j%3)),top=h*(.85+.025*j),root=[X+Math.cos(a)*R*.09,H*.61,Z+Math.sin(a)*R*.09];
+    const neck=[X+Math.cos(a)*R*.13,H*.99,Z+Math.sin(a)*R*.13],mid=[X+Math.cos(a)*reach*.46,H+(top-H)*.53,Z+Math.sin(a)*reach*.46],tip=[X+Math.cos(a)*reach,top,Z+Math.sin(a)*reach];
+    tube([root,neck,mid,tip],[.0018,.0016,.0012,.00065],'#677c4d','leaf',7,false);
+    for(let k=0;k<4;k++){const t=.17+k*.22,p=mid.map((v,i)=>neck[i]+(tip[i]-neck[i])*t),angle=a+(k%2?1:-1)*(1.02+.18*j),L=S*(.145-.014*k),W=L*.37;
+     const e=[Math.cos(angle),0,Math.sin(angle)],v=[-e[2],0,e[0]],base=[p[0],p[1],p[2]],end=[p[0]+e[0]*L,p[1]+L*.30,p[2]+e[2]*L],rows=[];
+     for(let q=0;q<=8;q++){const u=q/8,bend=Math.sin(pi*u),row=[];for(let n=-1;n<=1;n++){const off=n*W*Math.pow(bend,.75);row.push([mix(base[0],end[0],u)+v[0]*off,mix(base[1],end[1],u)+L*.13*bend*(1-n*n),mix(base[2],end[2],u)+v[2]*off]);}rows.push(row);}
+     if(bound){shapeBound(rows.flat());continue;}
+     const col=['#7b9673','#91a889','#668568','#a4b29a'][(j+k)%4];for(let q=0;q<8;q++)for(let n=0;n<2;n++){const A=rows[q][n],B=rows[q+1][n],C=rows[q+1][n+1],D=rows[q][n+1];if(q===0)face([A,B,C],col,'leaf');else if(q===7)face([A,B,D],col,'leaf');else face([A,B,C,D],col,'leaf');}
+    }
+   }
+  }
  }else if(f.type==='outlet'){
   block(0,0,.002,w,h,d*.70,white,'plain',.28);
   for(const y of [h*.27,h*.73]){const R=Math.min(w*.35,h*.18);tube([[w/2,y,d*.69],[w/2,y,d*.94]],[R,R], '#d4d1c7','plain',24);for(const x of [w*.38,w*.62])tube([[x,y,d*.94],[x,y,d*.98]],[.0035,.0035],'#514f49','plain',10);}
